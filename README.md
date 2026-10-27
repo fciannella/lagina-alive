@@ -13,6 +13,10 @@ For an explanation of Unreal, Pipecat, Jev and the voice services, see the
 [architecture guide](ARCHITECTURE.md), including a complete interaction and
 the proposed deployment from a Mac.
 
+The [Lagina reconstruction brief](LAGINA-BRIEF.md) describes the intended
+ancient sanctuary and native Mac development target. The instructions below
+currently describe the original Pipecat Room demo.
+
 ## Requirements
 
 - Windows (x86_64) with a ray tracing GPU (best on NVIDIA RTX).
