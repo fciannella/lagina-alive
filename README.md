@@ -9,6 +9,10 @@ voice agent in an Unreal Engine game: one conversation, three characters, each
 with their own voice, coming from where they stand. Only those close enough hear
 you.
 
+For an explanation of Unreal, Pipecat, Jev and the voice services, see the
+[architecture guide](ARCHITECTURE.md), including a complete interaction and
+the proposed deployment from a Mac.
+
 ## Requirements
 
 - Windows (x86_64) with a ray tracing GPU (best on NVIDIA RTX).
