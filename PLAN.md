@@ -11,6 +11,9 @@ scratch. The work is installing a toolchain, running three build steps the
 README already scripts, and getting API keys for four or five cloud services.
 Expect about an afternoon if nothing goes wrong, and a day if something does.
 
+> **Update 2026-10-27:** there is now a second plan for running the game in OCI and
+> playing it from the Mac, with the LLM on OpenRouter: see [`CLOUD-PLAN.md`](CLOUD-PLAN.md).
+
 ---
 
 ## 1. What we are building
