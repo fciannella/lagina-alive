@@ -1,75 +1,106 @@
-# Native Mac setup: progress and next checks
+# Native Mac setup
 
-Lagina Alive targets a native Apple Silicon Unreal application. The current
-repository still contains the original house scene. The ancient sanctuary
-reconstruction is defined in [the Lagina brief](LAGINA-BRIEF.md).
+The project builds as a native Apple Silicon Unreal application. It still
+contains the original house scene; the ancient sanctuary is the next stage,
+defined in [the Lagina brief](LAGINA-BRIEF.md).
 
-## Verified on 27 October 2026
+## Build and run
 
-- Apple M4 Pro, 48 GiB memory, macOS 26.7.1.
-- Xcode 27.1: Clang and Metal tools are available. Compatibility with Unreal's
-  build system has not yet been established.
-- Epic Games Launcher is installed and signed in; Unreal installation is pending.
-- Python 3.12 bot environment: 129 tests passed.
-- Pipecat C++ SDK at commit
-  `eab6fb2e1777dd18b07b3cfa59499b018ffea82c`: the core client and WebSocket
-  transport built as native ARM64 binaries, and all 125 upstream tests passed.
-
-The standalone SDK check uses Homebrew OpenSSL and the macOS SDK's curl.
-It establishes that those native dependencies compile on this machine. It does
-not establish that the Unreal plugin links, the game runs, or a live voice
-conversation works. No game build or microphone test has passed yet.
-
-## Reproduce the standalone SDK check
-
-Install Xcode and its command-line tools, then install the build dependencies:
+Install Unreal **5.8** through Epic Games Launcher, including its templates
+and feature packs, and install Xcode with its command-line tools. The verified
+engine version is **5.8.4**. From the repository root:
 
 ```sh
+xcodebuild -downloadComponent MetalToolchain
 brew install cmake ninja openssl@3
+export UE_ROOT="/Users/Shared/Epic Games/UE_5.8"
 bash Scripts/check-mac-sdk.sh
+bash setup-mac.sh
+bash run-mac.sh -PipecatNoMicrophone
 ```
 
-Run from the repository root. The script fetches the pinned official Pipecat
-SDK revision into the ignored `Plugins/Pipecat/ThirdParty/build/` directory,
-builds it, and runs its tests. It preserves an existing checkout and refuses to
-replace a different revision or local changes. CMake downloads upstream build
-dependencies on the first run. `OPENSSL_ROOT_DIR`, `BUILD_JOBS` and `TEST_JOBS`
-can override the OpenSSL prefix and build/test concurrency.
+The first command script fetches the pinned official Pipecat C++ SDK revision
+`eab6fb2e1777dd18b07b3cfa59499b018ffea82c` and runs its standalone tests.
+`setup-mac.sh` builds the production libraries against Unreal's bundled curl
+and OpenSSL, compiles the game and plugin, copies missing Third Person template
+assets, and creates the initial materials. Existing template files and an
+existing pair of game materials are preserved. Initial asset processing and
+shader compilation can take several minutes.
 
-This script deliberately does not populate `ThirdParty/Mac`: the plugin's
-production libraries need to be built against dependencies compatible with
-the installed Unreal engine.
+Recent Xcode versions install the Metal compiler separately. Finding a `metal`
+executable with `xcrun --find metal` is not sufficient: verify it actually runs
+with `xcrun metal --version`. The launch script checks this before starting Unreal.
 
-## Unreal installation and integration
+The setup script rebuilds project modules when a static Pipecat library is newer
+than the plugin, accounting for Unreal 5.8's Mac linker dependency tracking.
 
-The project targets Unreal **5.8**, including its C++ include-order and build
-settings. Install that version through Epic Games Launcher with Mac support,
-engine source headers, and the templates/resources needed by the Third Person
-template. Optional platform packages and editor debug symbols can be omitted
-for the initial build to conserve disk space.
+`run-mac.sh` launches the native development game through Unreal Editor at
+1280 × 800 with WebSocket transport. Walk with WASD and look with the mouse.
+The command above disables microphone capture so the environment can be tested
+before setting up voice. A bot connection error is expected if no bot is running;
+it does not prevent exploring the scene. The script passes additional Unreal
+arguments through, for example `-ResX=1600 -ResY=900`.
 
-After installation:
+`UE_ROOT` overrides the engine location. `PIPECAT_CLIENT_CXX` can point to an
+existing compatible SDK checkout for the production build. `BUILD_JOBS` controls
+compilation concurrency, defaulting to six. The library build defaults match
+UE 5.8.4's bundled curl 8.15.0 and OpenSSL 1.1.1t; check the engine's module rules
+before changing `UE_CURL_DIR` or `UE_OPENSSL_DIR` for another engine release.
+Generated libraries, content, intermediate files and caches are ignored by Git.
 
-1. Inspect the installed engine's Mac SDK/Xcode version requirements. Use a
-   per-build `DEVELOPER_DIR` if a different Xcode is needed; avoid changing the
-   machine-wide developer selection used by other projects.
-2. Build the Pipecat core and WebSocket transport with compatible curl/OpenSSL
-   libraries, then add Mac to the plugin's supported platforms and enable its
-   AudioCapture dependency on Mac.
-3. Compile `PipecatRoomEditor` for Mac ARM64. Port the template/material setup
-   currently implemented in `setup.ps1` to the Mac engine paths.
-4. Establish conservative Mac rendering settings and verify the existing scene
-   starts, renders and supports walking. Begin with software Lumen before
-   evaluating experimental rendering features.
-5. Verify microphone permission/capture and one complete voice conversation
-   using WebSocket transport. The bot runs locally with hosted voice services;
-   this route does not require Daily or a remote GPU.
+## Live voice
 
-API credentials belong in the ignored `bot/.env`, following `bot/env.example`.
-The default bot uses OpenAI, Cartesia, Deepgram and Jev credentials. Compilation
-and scene testing can proceed without a working live voice connection.
+Create the ignored `bot/.env` from `bot/env.example` and fill in the required
+OpenAI (or configured PhoneLLM), Cartesia, Deepgram and Jev credentials. Do not
+commit credentials. Then start the bot in a separate terminal:
+
+```sh
+cd bot
+uv run bot.py -t websocket
+```
+
+Launch `bash run-mac.sh` without `-PipecatNoMicrophone`. Unreal Editor may ask
+for macOS microphone permission. Headphones help avoid feedback. This WebSocket
+route does not require Daily or a remote GPU. Microphone capture and a complete
+live voice conversation still require verification with configured credentials.
+
+## Validation on 27 October 2026
+
+- Apple M4 Pro, 48 GiB memory, macOS 26.7.1, Xcode 27.1.
+- Unreal 5.8.4 accepts the installed Xcode and macOS SDK.
+- Apple's Metal Toolchain component is installed and `xcrun metal --version`
+  runs successfully (compiler 32023.921).
+- Native ARM64 editor modules compiled and linked successfully for both the
+  game and Pipecat plugin.
+- The template/material setup completed successfully. The house scene renders
+  through Metal SM6, character background activities run, and a held W key moves
+  the player. Captured mouse input still needs a manual check.
+- Launching with the bot stopped now reports a connection warning and leaves
+  the game running, instead of aborting on an SDK exception.
+- The standalone Pipecat core and WebSocket SDK tests passed: **125 tests**.
+- The Python 3.12 bot environment passed **129 tests** during initial setup.
+
+The standalone SDK check uses Homebrew OpenSSL and the macOS SDK's curl.
+The game uses a separate build against Unreal's bundled libraries, targeting
+macOS 14.0 to match this engine's deployment target. The plugin enables Unreal's
+AudioCapture module on Mac and uses the SDK's current user-input callback while
+retaining the older callback for SDK versions before 1.2. Two compiler findings
+in the original scene were also fixed without changing their behavior.
+The plugin catches Pipecat's exception base explicitly because Unreal's Mac
+compilation produces a local `std::exception` type descriptor that does not
+match the system libc++ hierarchy used by the SDK's errors. The unavailable-bot
+launch exercised this error path successfully.
+
+Mac-specific settings use Metal SM6, software Lumen and reduced shadow/fog
+settings. Hardware ray tracing and MegaLights are disabled for this baseline.
+A packaged standalone `.app`, distribution signing, microphone capture and live
+conversation have not yet been validated. The existing Windows workflow remains
+in the [README](README.md).
 
 Epic's [Mac development requirements](https://dev.epicgames.com/documentation/unreal-engine/macos-development-requirements-for-unreal-engine)
-are the vendor reference; the installed engine and actual build remain the
-checks for this machine's newer Xcode. The original Windows instructions remain
-in the [README](README.md).
+provide the vendor reference. The installed engine's SDK configuration and actual
+build are the checks used for this machine's newer Xcode; the machine-wide Xcode
+selection has not been changed.
+
+Game logs on this Mac are written to `~/Library/Logs/PipecatRoom/PipecatRoom.log`;
+editor commandlet logs are under `~/Library/Logs/Unreal Engine/PipecatRoomEditor/`.

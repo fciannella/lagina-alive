@@ -3,7 +3,7 @@
 	"Version": 1,
 	"VersionName": "1.0",
 	"FriendlyName": "Pipecat",
-	"Description": "Talk to Pipecat bots with voice, using the Pipecat C++ Client SDK and its Daily transport.",
+	"Description": "Talk to Pipecat bots with voice, using the Pipecat C++ Client SDK and its Daily and WebSocket transports.",
 	"Category": "Audio",
 	"CreatedBy": "Daily",
 	"CreatedByURL": "https://pipecat.ai",
@@ -15,6 +15,7 @@
 			"LoadingPhase": "Default",
 			"PlatformAllowList": [
 				"Linux",
+				"Mac",
 				"Win64"
 			]
 		}
@@ -24,6 +25,7 @@
 			"Name": "AudioCapture",
 			"Enabled": true,
 			"PlatformAllowList": [
+				"Mac",
 				"Win64"
 			]
 		}

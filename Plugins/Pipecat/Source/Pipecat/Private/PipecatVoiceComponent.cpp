@@ -15,6 +15,7 @@
 
 THIRD_PARTY_INCLUDES_START
 #include <pipecat/pipecat.h>
+#include <pipecat/version.h>
 #include <pipecat/websocket/transport.h>
 #if PIPECAT_WITH_DAILY
 #include <pipecat/daily/transport.h>
@@ -219,11 +220,28 @@ public:
 				UE_LOG(LogPipecat, Log, TEXT("Starting the bot at %hs"), Request.endpoint.c_str());
 				Client->start_bot_and_connect(Request);
 			}
+			// Unreal's no-RTTI Mac compilation emits a local std::exception
+			// type descriptor. Catch the SDK's own base type before crossing
+			// into the system libc++ exception hierarchy.
+			catch (const pipecat::PipecatError& Error)
+			{
+				if (Running)
+				{
+					ReportError(FString::Printf(TEXT("Unable to connect: %hs"), Error.what()));
+				}
+			}
 			catch (const std::exception& Error)
 			{
 				if (Running)
 				{
 					ReportError(FString::Printf(TEXT("Unable to connect: %hs"), Error.what()));
+				}
+			}
+			catch (...)
+			{
+				if (Running)
+				{
+					ReportError(TEXT("Unable to connect: an unrecognized SDK exception occurred"));
 				}
 			}
 			Connecting = false;
@@ -256,6 +274,10 @@ public:
 		{
 			Client->send_text(ToStdString(Text));
 		}
+		catch (const pipecat::PipecatError& Error)
+		{
+			ReportError(FString::Printf(TEXT("Unable to send text: %hs"), Error.what()));
+		}
 		catch (const std::exception& Error)
 		{
 			ReportError(FString::Printf(TEXT("Unable to send text: %hs"), Error.what()));
@@ -281,6 +303,10 @@ public:
 		try
 		{
 			Client->send_client_message(ToStdString(Type), Data);
+		}
+		catch (const pipecat::PipecatError& Error)
+		{
+			ReportError(FString::Printf(TEXT("Unable to send a message: %hs"), Error.what()));
 		}
 		catch (const std::exception& Error)
 		{
@@ -333,7 +359,11 @@ public:
 		Post([](UPipecatVoiceComponent& C) { C.OnUserStoppedSpeaking.Broadcast(); });
 	}
 
+#if PIPECAT_VERSION_MAJOR > 1 || (PIPECAT_VERSION_MAJOR == 1 && PIPECAT_VERSION_MINOR >= 2)
+	virtual void on_user_input(const pipecat::rtvi::UserInputData& Data) override
+#else
 	virtual void on_user_transcript(const pipecat::rtvi::TranscriptData& Data) override
+#endif
 	{
 		FString Text = ToFString(Data.text);
 		bool bFinal = Data.final;

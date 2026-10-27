@@ -130,10 +130,10 @@ void URoomVoiceRing::Draw(
 		if (Samples > 1)
 		{
 			const float T = (I <= Half ? I : Points - I) / static_cast<float>(Half);
-			const int32 Center = FMath::RoundToInt(T * (Samples - 1));
+			const int32 SampleCenter = FMath::RoundToInt(T * (Samples - 1));
 			float Sum = 0.0f;
 			int32 Count = 0;
-			for (int32 J = FMath::Max(Center - Window, 0); J <= FMath::Min(Center + Window, Samples - 1); ++J)
+			for (int32 J = FMath::Max(SampleCenter - Window, 0); J <= FMath::Min(SampleCenter + Window, Samples - 1); ++J)
 			{
 				Sum += Waveform[J];
 				++Count;

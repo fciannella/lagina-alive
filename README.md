@@ -17,8 +17,8 @@ The [Lagina reconstruction brief](LAGINA-BRIEF.md) describes the intended
 ancient sanctuary and native Mac development target. The instructions below
 currently describe the original Pipecat Room demo.
 
-See [native Mac setup progress](MAC-SETUP.md) for verified dependency checks
-and the remaining Unreal integration work.
+See [native Mac setup](MAC-SETUP.md) for the Apple Silicon build and launch
+scripts, validation results, and remaining voice testing.
 
 ## Requirements
 

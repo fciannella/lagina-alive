@@ -16,6 +16,7 @@ Plugins/*/Intermediate/
 Plugins/Pipecat/ThirdParty/build/
 Plugins/Pipecat/ThirdParty/Linux/
 Plugins/Pipecat/ThirdParty/Win64/
+Plugins/Pipecat/ThirdParty/Mac/
 # Daily's Core SDK, downloaded by build-windows.ps1.
 Plugins/Pipecat/ThirdParty/daily/
 

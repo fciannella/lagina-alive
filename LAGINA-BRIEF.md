@@ -20,7 +20,7 @@ The initial development and runtime target is a native Apple Silicon macOS appli
 4. Build a simple temple exterior, entrance and route toward the altar that the user can walk through at the correct scale.
 5. Add detailed architectural assets, materials, lighting and historically grounded character interactions.
 
-The existing house and its actions are a technical starting point. Adapting its layout, navigation and interaction rules is part of the work; the current repository does not yet implement the temple or a validated Mac build.
+The existing house and its actions are a technical starting point. Adapting its layout, navigation and interaction rules is part of the work; the current repository does not yet implement the temple. A native Apple Silicon development build now compiles and renders the house, with keyboard movement checked. Live voice and a packaged application remain unverified; see [Mac setup](MAC-SETUP.md).
 
 ## Starting references
 

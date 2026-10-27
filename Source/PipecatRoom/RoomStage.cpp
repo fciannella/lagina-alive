@@ -122,11 +122,8 @@ TArray<FString> StringList(const TSharedPtr<FJsonObject>& Json, const TCHAR* Fie
 
 ARoomStage* FindStage(UWorld* World)
 {
-	for (TActorIterator<ARoomStage> It(World); It; ++It)
-	{
-		return *It;
-	}
-	return nullptr;
+	TActorIterator<ARoomStage> It(World);
+	return It ? *It : nullptr;
 }
 
 // For trying it out without speaking, e.g. Room.Say Maya, can you follow me?

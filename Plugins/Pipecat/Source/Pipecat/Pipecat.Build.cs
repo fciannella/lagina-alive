@@ -26,7 +26,8 @@ public class Pipecat : ModuleRules
 		// need, built in ThirdParty/<platform>, e.g. ThirdParty/Linux, by
 		// ThirdParty/build-linux.sh with Unreal's toolchain (the WebSocket
 		// transport), or by ThirdParty/build-windows.ps1 with Visual Studio's
-		// (the Daily and WebSocket transports).
+		// (the Daily and WebSocket transports), or build-mac.sh with Xcode
+		// (the Apple Silicon WebSocket transport).
 		string ThirdParty = Path.Combine(PluginDirectory, "ThirdParty", Target.Platform.ToString());
 		PublicSystemIncludePaths.Add(Path.Combine(ThirdParty, "include"));
 		string Libraries = Target.Platform == UnrealTargetPlatform.Win64 ? "*.lib" : "*.a";
