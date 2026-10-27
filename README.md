@@ -17,6 +17,9 @@ The [Lagina reconstruction brief](LAGINA-BRIEF.md) describes the intended
 ancient sanctuary and native Mac development target. The instructions below
 currently describe the original Pipecat Room demo.
 
+See [native Mac setup progress](MAC-SETUP.md) for verified dependency checks
+and the remaining Unreal integration work.
+
 ## Requirements
 
 - Windows (x86_64) with a ray tracing GPU (best on NVIDIA RTX).
