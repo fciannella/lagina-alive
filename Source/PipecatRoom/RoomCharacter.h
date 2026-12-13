@@ -135,6 +135,9 @@ public:
 	ARoomItem* GetHeld() const { return Held; }
 	ERoomItem GetHeldKind() const;
 	void Hold(ARoomItem* Item);
+	/** Stable upright right-hand grip for a processional staff or key. */
+	void SetCeremonialCarry(bool bEnabled) { bCeremonialCarry=bEnabled; }
+	bool bCeremonialCarry=false;
 	/** Lets go of what they're holding, and returns it. */
 	ARoomItem* Release();
 	/** Called when they hand what they're holding to someone (the player, or another character). */

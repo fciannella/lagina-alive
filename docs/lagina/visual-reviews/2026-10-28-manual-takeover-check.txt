@@ -1,0 +1,35 @@
+Arrow-key takeover regression — 28 October 2026
+
+Cause: automatic-follow takeover polled only W/A/S/D, although IA_Move also
+maps the arrow keys. Follow could leave MaxWalkSpeed at zero near a stop;
+Unreal then allowed only the minimum analog walking speed (20 cm/s).
+
+Before correction — arrow keys:
+
+[2026.10.29-00.05.15:883][612]LogAutomationController: Up takeover: following=1, limit=0.0 cm/s, actual=20.0 cm/s
+[2026.10.29-00.05.15:883][612]LogAutomationController: Left takeover: following=1, limit=0.0 cm/s, actual=20.0 cm/s
+[2026.10.29-00.05.15:883][612]LogAutomationController: Down takeover: following=1, limit=0.0 cm/s, actual=20.0 cm/s
+[2026.10.29-00.05.15:883][612]LogAutomationController: Right takeover: following=1, limit=0.0 cm/s, actual=20.0 cm/s
+
+After correction — read the actual mapped IA_Move action:
+
+[2026.10.29-00.10.06:402][557]LogAutomationController: Display: Test Completed. Result={Success} Name={CameraAndMovement} Path={Lagina.Controls.CameraAndMovement}
+[2026.10.29-00.10.07:076][595]LogAutomationController: Display: Test Completed. Result={Success} Name={MouseRelease} Path={Lagina.Controls.MouseRelease}
+[2026.10.29-00.10.07:109][597]LogAutomationController: Display: Test Completed. Result={Success} Name={VoiceParsing} Path={Lagina.Controls.VoiceParsing}
+[2026.10.29-00.10.18:228][951]LogAutomationController: Display: Test Completed. Result={Success} Name={ManualTakeover} Path={Lagina.Tour.ManualTakeover}
+[2026.10.29-00.10.18:228][951]LogAutomationController: W takeover: following=0, limit=220.0 cm/s, actual=220.0 cm/s
+[2026.10.29-00.10.18:228][951]LogAutomationController: A takeover: following=0, limit=220.0 cm/s, actual=220.0 cm/s
+[2026.10.29-00.10.18:228][951]LogAutomationController: S takeover: following=0, limit=220.0 cm/s, actual=220.0 cm/s
+[2026.10.29-00.10.18:228][951]LogAutomationController: D takeover: following=0, limit=220.0 cm/s, actual=220.0 cm/s
+[2026.10.29-00.10.18:228][951]LogAutomationController: Up takeover: following=0, limit=220.0 cm/s, actual=220.0 cm/s
+[2026.10.29-00.10.18:228][951]LogAutomationController: Left takeover: following=0, limit=220.0 cm/s, actual=220.0 cm/s
+[2026.10.29-00.10.18:228][951]LogAutomationController: Down takeover: following=0, limit=220.0 cm/s, actual=220.0 cm/s
+[2026.10.29-00.10.18:228][951]LogAutomationController: Right takeover: following=0, limit=220.0 cm/s, actual=220.0 cm/s
+[2026.10.29-00.10.47:978][969]LogAutomationController: Display: Test Completed. Result={Success} Name={MotionContinuity} Path={Lagina.Tour.MotionContinuity}
+[2026.10.29-00.10.47:978][969]LogAutomationController: Locomotion pelvis: maximum planar offset 3.38 cm; largest frame step 2.43 cm
+[2026.10.29-00.10.47:978][969]LogAutomationController: Follow motion: 534 steady-walk samples, relative-speed standard deviation 0.72 cm/s
+
+Test covers eight keyboard directions, repeated follow/manual transitions,
+and takeover while walking, paused, or speaking. Checks actual velocity as
+well as the saved speed limit. The test guide stands diagonally clear of the
+movement paths so capsule collisions do not distort the speed measurement.

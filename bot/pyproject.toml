@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Three characters in a house in an Unreal Engine game: Jev reads the room, an LLM speaks as each character, each in their own voice from where they stand"
 requires-python = ">=3.12"
 dependencies = [
-    "pipecat-ai[cartesia,deepgram,jev,openai,runner,silero,websocket]==1.12.0",
+    "pipecat-ai[assemblyai,cartesia,deepgram,jev,openai,openrouter,runner,silero,websocket]==1.12.0",
     # The Daily transport (-t daily): daily-python is for Linux and macOS only, so on Windows the
     # bot runs over the WebSocket, or in WSL.
     "pipecat-ai[daily]==1.12.0; sys_platform != 'win32'",

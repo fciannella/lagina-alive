@@ -1,0 +1,324 @@
+{
+  "guide": "Thaleia",
+  "version": 3,
+  "phase": "An interpretive early Roman Imperial reconstruction, combining evidence from several building phases; not a photograph of one known year.",
+  "welcome": "Welcome to Lagina. I'm Thaleia. Come with me and we'll explore Hecate's sanctuary together: its ceremonies, its buildings, and the people who gathered here. Please ask me anything along the way. Let's begin at the entrance.",
+  "commands": {
+    "start": [
+      "start the guided tour",
+      "start guided tour",
+      "start the tour",
+      "start tour",
+      "guided tour",
+      "begin the tour",
+      "give me a tour"
+    ],
+    "pause": [
+      "pause the tour",
+      "pause tour",
+      "wait for me",
+      "hold on",
+      "hang on"
+    ],
+    "resume": [
+      "continue the tour",
+      "resume the tour",
+      "resume tour",
+      "continue",
+      "lets continue",
+      "lets go",
+      "carry on"
+    ],
+    "next": [
+      "next stop",
+      "next place",
+      "lets move on",
+      "move on"
+    ],
+    "end": [
+      "end the tour",
+      "end tour",
+      "stop the tour",
+      "leave the tour",
+      "free exploration"
+    ],
+    "follow": [
+      "follow the guide",
+      "follow her",
+      "follow you",
+      "auto follow",
+      "automatic following"
+    ],
+    "manual": [
+      "stop following",
+      "let me walk",
+      "manual walking"
+    ],
+    "skip": [
+      "skip this stop",
+      "skip this destination"
+    ]
+  },
+  "sources": {
+    "temple": {
+      "title": "Stratonikeia and Lagina excavation team: Hekate Temple",
+      "url": "https://www.pau.edu.tr/lagina/tr/sayfa/hekate-tapinagi"
+    },
+    "entrance": {
+      "title": "Excavation team: Propyla",
+      "url": "https://www.pau.edu.tr/lagina/tr/sayfa/propylonlar"
+    },
+    "altar": {
+      "title": "Excavation team: Altar",
+      "url": "https://www.pau.edu.tr/lagina/tr/sayfa/altar"
+    },
+    "stoa": {
+      "title": "Excavation team: Stoas",
+      "url": "https://www.pau.edu.tr/lagina/tr/sayfa/stoalar"
+    },
+    "festivals": {
+      "title": "Excavation team: Hekate Festivals",
+      "url": "https://www.pau.edu.tr/lagina/tr/sayfa/hekate-senlikleri"
+    },
+    "people": {
+      "title": "Excavation team: Sanctuary revenues and personnel",
+      "url": "https://www.pau.edu.tr/lagina/tr/sayfa/kutsal-alanin-gelirleri-ve-burada-calisan-gorevliler"
+    },
+    "history": {
+      "title": "Excavation team: History of Lagina",
+      "url": "https://www.pau.edu.tr/lagina/tr/sayfa/lagina-hekate-kutsal-alani-hakkinda"
+    },
+    "site": {
+      "title": "B. Sogut, Lagina excavation, conservation and repair studies",
+      "url": "https://www.pau.edu.tr/lagina"
+    },
+    "hesiod": {
+      "title": "Hesiod, Theogony 404–452, Evelyn-White translation",
+      "url": "https://www.theoi.com/Text/HesiodTheogony.html"
+    },
+    "frieze_research": {
+      "title": "Amanda Herring (2022), Hekate of Lagina: a goddess performing her civic duty",
+      "url": "https://doi.org/10.1017/S0066154622000072"
+    },
+    "sculpture_finds": {
+      "title": "Lagina Hekate sanctuary sculpture finds (2016)",
+      "url": "https://dergipark.org.tr/tr/download/article-file/222204"
+    },
+    "south_gateway": {
+      "title": "Aytekin Büyüközer (2015), The South Propylon to the Sanctuary of Hecate at Lagina",
+      "url": "https://dergipark.org.tr/en/download/article-file/929075"
+    },
+    "dress_comparison": {
+      "title": "Metropolitan Museum of Art: Ancient Greek Dress",
+      "url": "https://www.metmuseum.org/essays/ancient-greek-dress"
+    },
+    "male_dress_comparison": {
+      "title": "British Museum: Hellenistic male worshipper, Idalion, 150–100 BCE (1917,0701.249)",
+      "url": "https://www.britishmuseum.org/collection/object/G_1917-0701-249"
+    },
+    "key_bearers": {
+      "title": "Key-bearers of Greek Temples: The Temple Key as a Symbol of Priestly Authority, Mythos 13 (2019)",
+      "url": "https://journals.openedition.org/mythos/1219"
+    }
+  },
+  "notes": [
+    {
+      "sources": [
+        "site"
+      ],
+      "text": "Lagina is in ancient Caria, near modern Turgut in Mugla, Turkey, not mainland Greece. Osman Hamdi Bey excavated in 1891–1892; sculptures and reliefs went to the Istanbul Archaeological Museum."
+    },
+    {
+      "sources": [
+        "history"
+      ],
+      "text": "Lagina belonged to Stratonikeia's territory. The sanctuary was plundered during Labienus's campaign in 40 BCE. Augustus supported rebuilding in 27 BCE. Earlier occupation and later Roman and late antique changes make the site a layered history."
+    },
+    {
+      "sources": [
+        "temple"
+      ],
+      "text": "The temple existed by 81 BCE; its precise construction date and stages remain debated. Excavators propose late second to early first century BCE, with decoration continuing into the early Empire. Its Corinthian outer colonnade has eight columns across the ends and eleven along the sides, on five steps. The pronaos uses Ionic columns with Ephesus-type bases. The excavation team reports a bothros, an offering pit, in the naos; its precise ritual use requires interpretation."
+    },
+    {
+      "sources": [
+        "festivals"
+      ],
+      "text": "Annual Hekatesia and four-yearly Hekatesia-Romaia are attested. The key-bearing procession linked Lagina and Stratonikeia. A young female kleidophoros, related to the priestly family, carried the key. Games, gifts, food and money distributions accompanied celebrations. Sacrifice and shared meat formed part of public ceremonies. Evidence for later interior rites does not give us their complete script; do not project second-century CE practices into every earlier period."
+    },
+    {
+      "sources": [
+        "people"
+      ],
+      "text": "Priests, priestesses and a key bearer served the sanctuary. Dedicated land and olive groves, donations and festival income supported it. Inscriptions mention a sacred grove and a meadow protected from grazing, but the grove's location is unknown. The location of that sacred grove cannot be identified with confidence."
+    },
+    {
+      "sources": [
+        "hesiod"
+      ],
+      "text": "In Hesiod's Theogony, Hecate is the daughter of Asteria and Perses. Zeus honors her with powers connected to earth, sea and heaven. The poem associates her favor with public affairs, contests, fishing, herds and nurturing the young. This literary portrayal is broader than the modern shorthand 'goddess of witchcraft'; it is not a record of a particular Lagina ceremony. Present myths as stories and beliefs, not literal historical events."
+    },
+    {
+      "sources": [
+        "stoa"
+      ],
+      "text": "Doric stoas enclosed the sanctuary on four sides. The western seating steps served spectators, reached through a side doorway from the propylon. Columns have smooth lower shafts and fluted upper shafts. Excavators describe a marble rear wall and a floor of marble chips and compacted earth; the chips also indicate stone finishing. Much construction belongs to the Augustan period; later rebuilding is also recorded. The exact tier count, stair aisles, roof timbers and dimensions visible here are interpretive."
+    },
+    {
+      "sources": [
+        "temple",
+        "frieze_research"
+      ],
+      "text": "The outer frieze has four distinct programs. The west shows the Gigantomachy, the battle of gods and Giants: Hecate appears as a single-bodied figure with a torch. An east-side birth-of-Zeus interpretation, north-side political alliance interpretations, and identifications of southern divine assemblies remain debated. Do not present every figure, missing scene, or slab order as securely identified. The temple also had a separate wall frieze; it was not simply a repeat of the outer frieze."
+    },
+    {
+      "sources": [
+        "temple",
+        "frieze_research"
+      ],
+      "text": "The temple pediments were unsculpted and had a central doorway or opening. Anthemion (palmette) decoration belongs on inward-facing upper architrave fasciae. Some ornament remained unfinished. Published elevations guide the cornice and roof restoration; exact carving profiles and colours are uncertain."
+    },
+    {
+      "sources": [
+        "sculpture_finds",
+        "frieze_research"
+      ],
+      "text": "The cult image and the altar statue have not been securely identified. Do not describe a triple-bodied Hecate statue standing here as an excavated fact. Reported freestanding sculptural fragments include a possible goddess or empress, a probable Artemis, and an unidentified seated figure. Comparative museum statues are not automatically finds from Lagina."
+    },
+    {
+      "sources": [
+        "south_gateway"
+      ],
+      "text": "The South Propylon dates to the Augustan period. Its three Doric columns stood directly on a 6.14 × 3.47 m stylobate, with smooth lower shafts and Ionic-style fluting above. It has two doors through the rear wall of the south stoa, reached by two threshold steps. Three west-side and seven east-side steps serve the porch; there is no staircase across its front. The published 5.23 m column height, missing capitals and roof reconstruction contain scholarly inference. Its local position, absolute terrain elevations and step dimensions here are working restorations."
+    },
+    {
+      "sources": [
+        "dress_comparison",
+        "male_dress_comparison"
+      ],
+      "text": "Greek men wore chitons (tunics) and himatia (draped cloaks); shorter chitons were common, while long male garments are also attested. A Hellenistic male worshipper from Idalion in Cyprus wears a long chiton and a cloak over the left shoulder and around the waist. This is comparative evidence, not a find from Lagina. Clothing could be coloured. The men visible here illustrate short tunics and long chitons with cloaks; their exact tailoring, colours and identities are artistic choices. Do not infer priesthood or rank solely from a long garment or beard, and do not describe every long garment as a Roman toga."
+    },
+    {
+      "sources": [
+        "key_bearers",
+        "festivals"
+      ],
+      "text": "The kleidos pompe linked Lagina and Stratonikeia. The kleidophoros was a prestigious female office associated with elite and priestly families. Inscriptions support the key-bearing role and multi-day public celebrations, but do not preserve a complete ritual script or identify the precise type of key. A temple-opening function is an interpretation; a key of the Underworld is not demonstrated for Lagina."
+    }
+  ],
+  "reconstruction_limits": [
+    "The continuous outer figure frieze is now a complete artistic reconstruction informed by surviving museum reliefs. Lost heads, hands, garments and whole connecting groups have been conjecturally completed. The visible compositions, exact poses, attributes, slab order, joins, carving depth and unpainted ivory finish are proposals, not recovered facts or statistically verified predictions. The west battle is securely recognized; birth-of-Zeus, civic-concord and divine-assembly readings guide the other sides but remain debated. Describe recognizable stories naturally; when asked about authenticity or a specific uncertain figure, explain what survives and what is a proposed completion. The two altar panels still follow surviving compositions. No lost cult statue is supplied. Roof ornament profiles, plants and lighting remain interpretive.",
+    "The model's north/east/west labels are navigation labels in a local plan, not a surveyed geographic compass. Avoid assigning real frieze narratives to visible model sides.",
+    "We let the visitor enter the cella for interpretation. This does not establish unrestricted ancient public access. Clothing, dialogue, crowds, exact prayers and ritual sequences are not reconstructed evidence.",
+    "Nine stops cover the currently built sanctuary. The sacred road to Stratonikeia, surrounding settlements, markets and other buildings are not yet walkable tour destinations.",
+    "The restored entrance has three outer steps, ten descending court steps, four outer and two inner Ionic columns and a side doorway into the stoa. The altar has an open colonnade, parapets and small external altars. Those features follow excavation descriptions, while detailed dimensions, capital profiles, count/placement of small altars, pavement alignment and spectator stair aisles remain working interpretations.",
+    "The visible key procession stages an arrival through the existing sanctuary entrance and court. Nighttime, torch allocation, costume colours, bronze key shape and detailed choreography are artistic choices, not a documented ritual sequence. The full sacred road and city are not represented. Pomegranates are objects placed by the visitor; do not present them as attested offerings at Lagina. The key-bearer reuses the existing MetaHuman base with a separate ceremonial costume palette; supporting participants use the existing population meshes."
+  ],
+  "stops": [
+    {
+      "id": "entrance",
+      "title": "Propylon and processional entrance",
+      "sources": [
+        "entrance"
+      ],
+      "narration": "Here at the propylon, the monumental gateway, ceremonial arrivals took different paths. Four Ionic columns frame the rounded outer approach. On the courtyard side, ten steps descend toward the altar. Spectators could turn through the side doorway into the stoa and reach their seats. Inscriptions named priests, priestesses and key bearers. When you're ready, we'll follow the paved way toward the altar."
+    },
+    {
+      "id": "altar",
+      "title": "Altar and public worship",
+      "sources": [
+        "altar",
+        "festivals"
+      ],
+      "narration": "The altar was a focus of offerings and public ceremonies. Notice the surrounding columns, the outer parapet and the smaller offering altars beyond it. The stairway leads up to the main altar. Excavators date its monumental form to the Augustan period. Celebrations brought people together through sacrifice, shared food and gifts. From here, we'll approach the temple."
+    },
+    {
+      "id": "temple",
+      "title": "Hecate's temple and its imagery",
+      "sources": [
+        "temple",
+        "hesiod"
+      ],
+      "narration": "Look at the temple's five steps and its Corinthian columns: eight across the short sides and eleven along the long sides. Above them, the carved frieze tells different stories on each side. One shows Hecate among the gods fighting the Giants; other scenes are harder to identify with certainty. Her role here goes far beyond witchcraft. We can look more closely at the figures, or continue toward the portico."
+    },
+    {
+      "id": "portico",
+      "title": "Pronaos: approaching the inner chamber",
+      "sources": [
+        "temple"
+      ],
+      "narration": "Here at the pronaos, the entrance porch, the Ionic columns contrast with the Corinthian outer colonnade. Notice how the approach frames the inner doorway. Beyond it lies the cella. We should be careful about imagining who could enter in antiquity: the evidence does not establish that access was open to everyone."
+    },
+    {
+      "id": "cella",
+      "title": "Naos: evidence and uncertainty",
+      "sources": [
+        "temple",
+        "festivals"
+      ],
+      "narration": "This is the naos, or cella. Archaeologists found evidence of an offering pit here, but it cannot tell us the complete sequence of a ceremony. The precise appearance of the divine image and the furnishings remains uncertain. What would you like to know before we return to the colonnades?"
+    },
+    {
+      "id": "south_gate",
+      "title": "South gateway and everyday arrivals",
+      "sources": [
+        "south_gateway"
+      ],
+      "narration": "Here is the southern gateway. Look at its three columns and the two doorways behind them. The lower shafts are smooth, with fluting above. People approached the porch from the sides: three steps on one side, seven on the other, because the ground slopes. The doors open directly into the south colonnade. This entrance belongs to the age of Augustus. It helps us imagine arrivals from the settlements around the sanctuary, alongside the ceremonial approach we saw earlier."
+    },
+    {
+      "id": "east",
+      "title": "Colonnades and the working sanctuary",
+      "sources": [
+        "stoa",
+        "people"
+      ],
+      "narration": "Under the colonnades, think about the work behind the sanctuary. Priests and other attendants served it, and land, olive groves and donations helped sustain it. Archaeologists also found marble chips from stone finishing in the stoas. Next we'll continue around the enclosure."
+    },
+    {
+      "id": "north",
+      "title": "The enclosure and civic life",
+      "sources": [
+        "stoa",
+        "history"
+      ],
+      "narration": "The surrounding stoas brought the sanctuary together as an enclosed place. Its history belongs with that of Stratonikeia, the city connected to it. Buildings changed as patrons and later generations invested here. Our last destination is the western seating area, where we'll think about the people who watched the ceremonies."
+    },
+    {
+      "id": "west",
+      "title": "Spectators and the festival community",
+      "sources": [
+        "stoa"
+      ],
+      "narration": "These western seating steps bring us back to the people who gathered to watch ceremonies. Their presence made the sanctuary a place of shared civic and religious life. This brings our walk to a close, but there's no hurry to leave. We can talk a little longer or return to any place that caught your interest."
+    }
+  ],
+  "translations": {
+    "it": {
+      "welcome": "Benvenuto a Lagina. Sono Thaleia. Vieni con me: esploreremo insieme il santuario di Ecate, le sue cerimonie, i suoi edifici e la vita delle persone che lo frequentavano. Puoi farmi domande in qualsiasi momento. Cominciamo dall'ingresso.",
+      "stops": {
+        "entrance": "Qui al propylon, l'ingresso monumentale, gli arrivi cerimoniali seguivano percorsi diversi. Quattro colonne ioniche incorniciano l'ingresso semicircolare esterno. Sul lato del cortile, dieci gradini scendono verso l'altare. Gli spettatori potevano attraversare la porta laterale, entrare nella stoà e raggiungere i posti a sedere. Le iscrizioni ricordavano sacerdoti, sacerdotesse e portatrici della chiave. Quando vuoi, seguiremo il percorso lastricato verso l'altare.",
+        "altar": "L'altare era un punto centrale per offerte e cerimonie pubbliche. Osserva le colonne che lo circondano, il parapetto esterno e i piccoli altari per le offerte al di là di esso. La scalinata conduce all'altare principale. Gli archeologi datano la sua forma monumentale all'età di Augusto. Le celebrazioni riunivano le persone attraverso sacrifici, cibo condiviso e doni. Da qui, ci avvicineremo al tempio.",
+        "temple": "Osserva i cinque gradini del tempio e le colonne corinzie: otto sui lati corti e undici su quelli lunghi. Sopra le colonne, il fregio scolpito racconta storie diverse su ogni lato. Una mostra Ecate fra gli dèi che combattono i Giganti; altre scene sono più difficili da identificare con certezza. Il ruolo della dea qui va ben oltre la magia. Possiamo osservare meglio le figure, oppure proseguire verso il pronao.",
+        "portico": "Qui nel pronao, il portico d'ingresso, le colonne ioniche contrastano con il colonnato corinzio esterno. Osserva come lo spazio incornicia la porta della cella. Dobbiamo essere prudenti nell'immaginare chi potesse entrarvi nell'antichità: le prove non dimostrano che l'accesso fosse aperto a tutti.",
+        "cella": "Questa è la cella, chiamata anche naos. Gli archeologi hanno individuato tracce di una fossa per le offerte, ma non possiamo ricostruirne l'intera sequenza di una cerimonia. L'aspetto preciso dell'immagine divina e degli arredi rimane incerto. Che cosa vorresti sapere prima di tornare verso i colonnati?",
+        "east": "Sotto i colonnati, pensa anche al lavoro necessario per mantenere il santuario. Sacerdoti e altri addetti lo servivano; terreni, oliveti e donazioni contribuivano alle sue entrate. Nelle stoà sono state trovate anche schegge di marmo, testimonianza della rifinitura della pietra. Proseguiremo lungo il recinto.",
+        "north": "Le stoà circostanti davano al santuario la forma di uno spazio unitario e delimitato. La sua storia è legata a Stratonicea, la città a cui apparteneva. Gli edifici cambiavano con gli investimenti dei benefattori e delle generazioni successive. La nostra ultima destinazione è l'area occidentale degli spettatori: lì parleremo di chi assisteva alle cerimonie.",
+        "west": "Questi gradini occidentali ci riportano alle persone che si riunivano per assistere alle cerimonie. Con la loro presenza, il santuario diventava un luogo di vita civica e religiosa condivisa. La nostra passeggiata si conclude qui, ma non c'è fretta di andare via. Possiamo parlare ancora oppure tornare in un luogo che ti ha colpito.",
+        "south_gate": "Ecco l'ingresso meridionale. Osserva le tre colonne e le due porte alle loro spalle. La parte inferiore dei fusti è liscia, quella superiore è scanalata. Si saliva al portico dai lati: tre gradini da una parte e sette dall'altra, per adattarsi al terreno in pendenza. Le porte conducono direttamente alla stoà meridionale. Questo ingresso risale all'età di Augusto. Ci aiuta a immaginare gli arrivi dagli abitati vicini, accanto al percorso cerimoniale che abbiamo visto prima."
+      },
+      "messages": {
+        "blocked": "Non trovo un passaggio libero da qui. Fermiamoci e torniamo nello spazio aperto del cortile prima di proseguire.",
+        "complete": "La nostra passeggiata si conclude qui. Possiamo continuare a parlare oppure tornare in un luogo che ti ha interessato.",
+        "language_changed": "Certamente. Continueremo in italiano.",
+        "retry": "Scusami, ho perso il filo del discorso. Possiamo riprovare?"
+      }
+    }
+  },
+  "messages": {
+    "blocked": "I can't find a clear way through here. Let's pause and move back into the open courtyard before we continue.",
+    "complete": "This brings our walk to a close. I'm happy to stay and answer your questions, or we can return to somewhere that interested you.",
+    "language_changed": "Of course. We'll continue in this language.",
+    "retry": "I'm sorry, I lost my train of thought. Shall we try that again?"
+  }
+}

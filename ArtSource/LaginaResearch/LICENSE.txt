@@ -1,0 +1,4 @@
+Photograph-derived relief meshes, depths, and exported SM_Frieze_* assets: Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+Individual photograph authors, source URLs, changes and original licences: docs/lagina/FRIEZE-CREDITS.md and relief-sources.json.
+Unrelated code and original architectural models retain their existing licences.

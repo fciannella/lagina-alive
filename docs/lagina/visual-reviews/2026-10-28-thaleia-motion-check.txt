@@ -1,0 +1,45 @@
+Before smooth follow
+[2026.10.28-22.30.28:295][586]LogAutomationController: Error: Test Completed. Result={Fail} Name={MotionContinuity} Path={Lagina.Tour.MotionContinuity}
+[2026.10.28-22.30.28:295][586]LogAutomationController: Driver SKM_Thaleia_BodyMesh, bones 342, postprocess ABP_Body_PostProcess_C_0, update-rate optimization 0
+[2026.10.28-22.30.28:295][586]LogAutomationController: Costume bind-pose maximum offset 0.000 cm at clavicle_scap_r
+[2026.10.28-22.30.28:295][586]LogAutomationController: Walking: 1169 frames, mean 21.40 ms, P95 28.04 ms, face/head maximum separation 0.000 cm
+[2026.10.28-22.30.28:295][586]LogAutomationController: Follow motion: 654 steady-walk samples, relative-speed standard deviation 46.42 cm/s
+
+After smooth follow
+[2026.10.28-22.34.34:778][ 79]LogAutomationController: Display: Test Completed. Result={Success} Name={CompleteRoute} Path={Lagina.Tour.CompleteRoute}
+[2026.10.28-22.35.04:312][112]LogAutomationController: Display: Test Completed. Result={Success} Name={MotionContinuity} Path={Lagina.Tour.MotionContinuity}
+[2026.10.28-22.35.04:312][112]LogAutomationController: Driver SKM_Thaleia_BodyMesh, bones 342, postprocess ABP_Body_PostProcess_C_0, update-rate optimization 0
+[2026.10.28-22.35.04:312][112]LogAutomationController: Costume bind-pose maximum offset 0.000 cm at clavicle_scap_r
+[2026.10.28-22.35.04:312][112]LogAutomationController: Walking: 940 frames, mean 26.60 ms, P95 39.57 ms, face/head maximum separation 0.000 cm
+[2026.10.28-22.35.04:312][112]LogAutomationController: Follow motion: 511 steady-walk samples, relative-speed standard deviation 0.04 cm/s
+
+
+Main animation-loop regression
+Forward-walk pelvis travel before correction: 411.41 cm per cycle in Unreal.
+All 16 walking/jogging clips corrected; idle unchanged.
+Remaining cycle travel is below 0.001 cm in the edited animation assets.
+
+After in-place animation correction
+[2026.10.28-22.50.16:312][925]LogAutomationController: Display: Test Completed. Result={Success} Name={CompleteRoute} Path={Lagina.Tour.CompleteRoute}
+[2026.10.28-22.50.46:657][531]LogAutomationController: Display: Test Completed. Result={Success} Name={MotionContinuity} Path={Lagina.Tour.MotionContinuity}
+[2026.10.28-22.50.46:657][531]LogAutomationController: Driver SKM_Thaleia_BodyMesh, bones 342, postprocess ABP_Body_PostProcess_C_0, update-rate optimization 0
+[2026.10.28-22.50.46:657][531]LogAutomationController: Costume bind-pose maximum offset 0.000 cm at clavicle_scap_r
+[2026.10.28-22.50.46:657][531]LogAutomationController: Walking: 553 frames, mean 45.29 ms, P95 97.26 ms, face/head maximum separation 0.000 cm
+[2026.10.28-22.50.46:657][531]LogAutomationController: Locomotion root: maximum drift 0.00 cm; largest frame step 0.00 cm
+[2026.10.28-22.50.46:657][531]LogAutomationController: Locomotion pelvis: maximum planar offset 3.38 cm; largest frame step 2.51 cm
+[2026.10.28-22.50.46:657][531]LogAutomationController: Follow motion: 327 steady-walk samples, relative-speed standard deviation 0.04 cm/s
+
+Timing varies with system load; these checks do not certify a target frame rate.
+
+Final wardrobe / normal-speed validation
+[2026.10.28-22.55.46:104][198]LogAutomationController: Display: Test Completed. Result={Success} Name={MotionContinuity} Path={Lagina.Tour.MotionContinuity}
+[2026.10.28-22.55.46:104][198]LogAutomationController: Driver SKM_Thaleia_BodyMesh, bones 342, postprocess ABP_Body_PostProcess_C_0, update-rate optimization 0
+[2026.10.28-22.55.46:104][198]LogAutomationController: Costume bind-pose maximum offset 0.000 cm at clavicle_scap_r
+[2026.10.28-22.55.46:104][198]LogAutomationController: Walking: 890 frames, mean 28.17 ms, P95 39.62 ms, face/head maximum separation 0.000 cm
+[2026.10.28-22.55.46:104][198]LogAutomationController: Locomotion root: maximum drift 0.00 cm; largest frame step 0.00 cm
+[2026.10.28-22.55.46:104][198]LogAutomationController: Locomotion pelvis: maximum planar offset 3.38 cm; largest frame step 2.43 cm
+[2026.10.28-22.55.46:104][198]LogAutomationController: Follow motion: 517 steady-walk samples, relative-speed standard deviation 0.67 cm/s
+
+Inspected native walking screenshots after the calf-weight and coverage corrections.
+No lower-leg skin holes in the inspected strides; the costume remains skinned,
+not physically simulated. Shoulder/wrap tailoring remains an art-polish limitation.

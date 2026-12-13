@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lagina</title>
+  </head>
+  <body>
+    <main>
+      <section id="welcome">
+        <h1>Lagina</h1>
+        <p id="connection-status" role="status"></p>
+        <button id="connect" type="button">Enter Lagina</button>
+      </section>
+      <section id="stream" hidden aria-label="Lagina preview">
+        <div id="viewport">
+          <video id="remote-video" autoplay muted playsinline tabindex="-1" aria-label="Lagina navigation"></video>
+          <audio id="remote-audio" autoplay muted></audio>
+        </div>
+        <div id="voice-controls">
+          <span id="navigation-hint" hidden>Esc releases controls</span>
+          <button id="resume-navigation" type="button" hidden>Resume navigation</button>
+          <button id="voice-toggle" type="button" aria-pressed="false" hidden>Enable guide audio and microphone</button>
+          <span id="voice-status" role="status"></span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/player.ts"></script>
+  </body>
+</html>

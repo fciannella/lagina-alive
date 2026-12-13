@@ -1,0 +1,305 @@
+[
+  {
+    "command": {
+      "action": "move",
+      "direction": "forward_right",
+      "gait": "run",
+      "distance_m": 5
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "move",
+      "direction": "left"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "pace",
+      "gait": "walk"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "turn",
+      "yaw": -45,
+      "pitch": 10
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "continuous_turn",
+      "yaw": 35
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "go_to",
+      "destination": "south_gate",
+      "gait": "run"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "face",
+      "destination": "temple"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "view",
+      "mode": "map"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "help",
+      "mode": "hide"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "pointer",
+      "mode": "release"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "detail",
+      "mode": "index",
+      "index": 5
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "jump"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "stop"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "level_view"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "stop_looking"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "exec",
+      "text": "quit"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "move",
+      "direction": "north"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "move",
+      "direction": "forward",
+      "gait": "fly"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "move",
+      "direction": "forward",
+      "distance_m": -1
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "move",
+      "direction": "forward",
+      "distance_m": 101
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "move",
+      "direction": "forward",
+      "distance_m": true
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "turn",
+      "yaw": 181
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "turn",
+      "pitch": 76
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "turn"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "continuous_turn",
+      "yaw": 61
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "go_to",
+      "destination": "unknown"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "view",
+      "mode": "edit"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "detail",
+      "mode": "index",
+      "index": 14
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "detail",
+      "mode": "index",
+      "index": 1.5
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "pointer",
+      "mode": "release",
+      "text": "quit"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "stop",
+      "distance_m": 2
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "exit_area",
+      "scope": "room",
+      "gait": "run"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "exit_area",
+      "scope": "building"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "exit_area",
+      "scope": "unknown"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "lighting",
+      "mode": "day"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "lighting",
+      "mode": "night"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "lighting",
+      "mode": "toggle"
+    },
+    "valid": true
+  },
+  {
+    "command": {
+      "action": "lighting",
+      "mode": "dusk"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "lighting",
+      "mode": "console quit"
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "lighting",
+      "mode": true
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "lighting",
+      "mode": null
+    },
+    "valid": false
+  },
+  {
+    "command": {
+      "action": "lighting",
+      "mode": "night",
+      "intensity": 999
+    },
+    "valid": false
+  }
+]

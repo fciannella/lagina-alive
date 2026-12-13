@@ -4,12 +4,12 @@
 // SPDX-License-Identifier: BSD-2-Clause
 //
 
-// The microphone everywhere but Linux, captured with Unreal's audio capture,
-// which has no Linux backend.
+// The microphone on platforms using Unreal's audio capture. Mac has its own
+// voice-processing backend; Unreal's RtAudio backend captures raw audio there.
 
 #include "PipecatMicrophone.h"
 
-#if !PLATFORM_LINUX
+#if !PLATFORM_LINUX && !PLATFORM_MAC
 
 #include "AudioCaptureCore.h"
 #include "AudioResampler.h"
@@ -183,4 +183,4 @@ TUniquePtr<IPipecatMicrophoneCapture> IPipecatMicrophoneCapture::Start(int32 Sam
 	return Capture;
 }
 
-#endif // !PLATFORM_LINUX
+#endif // !PLATFORM_LINUX && !PLATFORM_MAC

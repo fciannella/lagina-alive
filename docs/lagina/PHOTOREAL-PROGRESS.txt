@@ -1,0 +1,206 @@
+Lagina visual development — 28 October 2026
+
+First area: entrance portico, at human eye height.
+Target: ArtSource/Portico/TargetReference.png (the user’s processed reference).
+This is a visual target, not a measured reconstruction source.
+
+Implemented
+- Separate PBR marble material for the propylon’s columns, portal, walls,
+  steps and paving. World-space projection maintains a physical texture scale;
+  independent instances vary the stone pattern and tone.
+- Dressed wall blocks and paving have small geometric bevels. Instancing is
+  retained. Structural collisions and walkable routes keep their existing sizes.
+- Daylight uses a shadow-casting sun, captured sky and software Lumen. Bounded
+  eye adaptation and local exposure retain detail between porch and courtyard.
+- An opt-in eye-level review records an unedited Unreal screenshot and a short
+  frame-time sample after lighting/streaming warm-up.
+
+Reproduce
+  /Applications/Blender.app/Contents/MacOS/Blender -b --python-exit-code 1 --python Scripts/build_lagina_portico.py
+  Run Scripts/import_lagina_portico.py through Unreal Editor -ExecutePythonScript.
+  Build the PipecatRoomEditor Mac Development target.
+  bash run-lagina.sh -LaginaNoVoice -LaginaVisualReview
+  For the 1080p comparison add: -ResX=1920 -ResY=1080 -ForceRes
+
+Review outputs: Saved/LaginaVisualReview.png and Saved/LaginaVisualReview.txt.
+The sample is one stationary viewpoint, with dynamic resolution; it does not
+establish whole-site or future MetaHuman performance. Mac: M4 Pro, 20 GPU cores,
+48 GB memory; Unreal 5.8.4, Metal SM6, software Lumen.
+
+Materials and historical limits
+Marble012 from ambientCG, CC0-1.0. This is a procedural PBR material, not a scan
+of Lagina’s original marble. Source, license, archive hash and download address:
+ArtSource/Portico/Marble012/sources.json.
+Stone finish, veining, joints and illumination remain artistic restoration
+choices. Existing traced layout, ancient architectural interpretation and
+circulation stay authoritative in Config/LaginaLayout.json.
+
+Thaleia: playable MetaHuman — 28 October 2026
+The installed MetaHuman Creator Core Data and the browser sign-in are verified.
+Completed the full joints-and-blend-shapes facial rig, downloaded 2K texture
+sources and assembled the optimized HIGH character. The new guide uses Epic's
+Jelena preset with reduced cosmetic makeup and dark-brown UpdoBuns hair cards.
+The earlier Ada authoring trial is retained separately.
+
+Runtime assembly: /Game/MetaHumans/Thaleia/BP_Thaleia
+Authoring asset: /Game/Lagina/Characters/ThaleiaMetaHuman/Thaleia
+The installed Fab plugin has a FabToolset/UE5Rules mismatch; Fab is disabled for
+this project. The MetaHuman plugins and native Mac build remain enabled.
+
+Created a custom ivory linen chiton, deep teal wrap, narrow leather girdle and
+bronze pins against the actual exported MetaHuman body. Blender cloth solves
+form the rest shape; the runtime costume uses skin weights. Retargeted the
+existing Quinn locomotion blendspace and its 17 animation clips to the new body.
+The original lower-detail guide remains available with -LaginaLegacyGuide.
+
+The face copies the moving body pose, then Epic RigLogic applies blink, jaw and
+restrained smile controls. Jaw movement follows streamed speech amplitude; it
+is not yet phoneme-specific lip sync. Gaze and gesture use the existing guide
+system. Hair uses cards and no simulation for the native Mac runtime.
+
+Authoring and reproduction
+- Scripts/metahuman_editor_session.py: local editor command-file driver.
+- Scripts/assemble_thaleia_metahuman.py: explicit status/rig/textures/assemble
+  phases; cloud rigging requires the user's Epic session.
+- Scripts/export_thaleia_metahuman_body.py: export the body for tailoring.
+- Scripts/drape_thaleia_chiton.py and finish_thaleia_costume.py: Blender garment
+  authoring, cloth rest shapes, skin weights and FBX export.
+- Scripts/import_thaleia_metahuman_costume.py: import the fitted mesh and save
+  its four fabric/metal/leather material bindings.
+- Scripts/retarget_thaleia_metahuman.py: create the target locomotion assets.
+- Scripts/preview_thaleia_metahuman_costume.py: standing/walking garment checks.
+- bash run-lagina.sh -LaginaNoVoice -LaginaHeroReview: opt-in entrance portrait
+  and stationary timing sample. Normal play must omit this review flag.
+
+Sources and applicable rights are recorded in
+ArtSource/ThaleiaMetaHuman/sources.json. Epic assets retain their Epic licenses;
+the costume is original project artwork. The fictional guide, garment design
+and colours are interpretive, not identified ancient Lagina clothing finds.
+
+Remaining visual work: refine garment layering and shoulder details, add
+sandals, improve phoneme-aware facial performance, and replace the background
+crowd assets. The costume is skinned, with no live cloth simulation. This is a
+first integrated realistic guide, not a claim that the whole sanctuary now
+matches the photographic reference.
+
+Environment verification before the MetaHuman replacement
+Native Mac Development build passed. All four existing integration checks
+passed: Architecture.Circulation, Encounters.NearbyConversation,
+Population.LivingSanctuary, Tour.CompleteRoute. The accelerated tour test emitted
+movement-substep warnings during a long frame, but reached all stops and passed.
+
+Final entrance sample with the voice client connected: 714 frames, mean 21.04 ms
+(47.5 fps), median 20.30 ms, P95 25.65 ms. Output 1920 x 1080; dynamic render
+scale at capture 75% (approximately 1440 x 810 before temporal upscaling).
+This is not native-resolution 1080p rendering or a whole-site performance claim.
+Screenshot and raw timing report: docs/lagina/visual-reviews/2026-10-28-portico.*
+and 2026-10-28-portico-performance.txt.
+
+The launcher now lets explicit ResX/ResY arguments override its 1280 x 800
+defaults; Unreal parses the first matching argument.
+
+White marble revision — 28 October 2026
+The user requested clean white marble without prominent grey shades or veining.
+The entrance material now uses a near-white base, very faint mineral variation
+and gentler normal-map relief. Roughness variation, geometric bevels and real
+shadows remain. The temple, altar and colonnade stone palette is also lighter.
+This is a visual restoration choice; it is not a claim that every ancient
+architectural surface was undecorated white stone.
+Native Mac build and material import passed; inspected the saved Unreal render.
+Runtime reported 9/9 destinations reachable, with no material compilation errors.
+White marble preview: visual-reviews/2026-10-28-portico-white-marble.png.
+
+MetaHuman integration verification — 28 October 2026
+Native Mac Development build passed. Architecture.Circulation,
+Encounters.NearbyConversation and Population.LivingSanctuary passed.
+The first full tour stalled on the southern approach. The modular appearance
+actor now has collision and navigation contribution disabled; the existing
+guide capsule remains responsible for movement. The full-route rerun passed
+all nine stops, including interruption/resume and pending-destination checks.
+The tour test also checks saved costume materials, face RigLogic, body pose
+following, and streamed-amplitude jaw control returning to neutral on listening.
+The accelerated test emitted movement-substep warnings during startup hitches.
+Epic's assembly blueprint also emits groom simulation override warnings during
+construction; runtime explicitly disables simulation and forces hair cards.
+
+The final skin bake removes MetaHuman's modern camisole from the visible
+neckline/shoulders; the fitted chiton remains the clothing layer.
+Stationary entrance sample with MetaHuman: 771 frames, mean 19.47 ms
+(51.4 fps), median 18.62 ms, P95 23.52 ms; output 1600 x 1000, dynamic
+render scale at capture 75% (about 1200 x 750 before temporal upscaling).
+This is one viewpoint, with voice disabled for the sample, before the final
+neckline texture correction; it is not a whole-site or native-resolution claim.
+Timing: visual-reviews/2026-10-28-thaleia-performance.txt.
+
+Garment coverage correction
+A separate SK_ThaleiaClothedBody omits skin always concealed by the ankle-length
+chiton, preventing exposed legs during strides. It preserves the exported
+MetaHuman UVs, skeletal weights, hands, feet and neckline, and uses the final
+assembled skin material. The complete source body remains untouched.
+Reproduce with Scripts/build_thaleia_clothed_body.py (Blender), then
+Scripts/import_thaleia_clothed_body.py (Unreal Editor). This conventional
+coverage mesh does not add live cloth collision or change the tour capsule.
+
+Final coverage build and import succeeded. Lagina.Tour.CompleteRoute passed
+again with the clothed body on 28 October, including all nine destinations and
+face/material checks. Visually inspected hands, feet and skirt while the guide
+walked across the courtyard; the exposed-leg clipping is corrected. Small
+linen/wrap intersections still need garment refinement.
+
+Walking regression correction — 28 October 2026
+The user's clarified symptom was jerky whole-character motion. The main
+regression was in the retargeted animation: the pelvis travelled 411.41 cm
+through a forward walk cycle under a stationary root, then reset. Navigation
+also moved the actor, so this duplicated travel caused the visible character
+to surge ahead of its capsule and snap backwards at each loop. Root locking
+alone could not correct motion baked into the pelvis.
+
+Scripts/make_thaleia_locomotion_in_place.py removes net XY pelvis travel from
+all 16 walking/jogging clips, preserving vertical bounce, cyclic sway, rotations
+and scale. Idle is unchanged. The retargeting script invokes this correction
+automatically. Per-clip measurements: ArtSource/ThaleiaMetaHuman/in-place-locomotion.json.
+The runtime regression check now measures actual pelvis offsets and frame
+steps; a stationary root alone is not sufficient evidence of smooth motion.
+
+Separately, normal-speed measurement reproduced stop/start auto-follow: the visitor's full-speed input
+was cut whenever the distance to the guide dropped below 210 cm, causing
+repeated braking and camera surges. Follow now matches the guide's speed with
+a gradual distance correction, and refreshes its path every 0.2 seconds.
+Leaving follow restores the visitor's prior manual walking speed.
+
+The new MotionContinuity check failed on the old control: relative walking
+speed standard deviation was 46.42 cm/s. It passed after the correction at
+0.04 cm/s. The full nine-stop route, interrupted narration and manual-speed
+restoration checks also passed. These are motion measurements, not a 60 fps
+performance claim; raw frame timings are saved alongside the results.
+
+Separately, the complete assembled MetaHuman now drives the modular character
+and its corrective postprocess. The visible coverage mesh preserves ankles
+and feet while omitting calf skin concealed by the long skirt. Revised lower
+hem weights follow the calves; interlayer clearance reduces fabric overlap.
+Reproduce: finish_thaleia_costume.py, then refine_thaleia_motion.py, then the
+costume importer. Current source: ThaleiaCostume-Motion.blend.
+For tailoring previews use preview_thaleia_metahuman_costume.py -- --motion.
+The costume is still skinned cloth; it is not a live cloth simulation.
+
+Evidence: visual-reviews/2026-10-28-thaleia-motion-check.txt and
+visual-reviews/2026-10-28-thaleia-walking-corrected.png.
+
+Final native validation after the animation correction: CompleteRoute passed
+all nine destinations; MotionContinuity passed with maximum pelvis offset
+3.38 cm and largest frame step 2.43 cm. Face/head separation remained 0 cm.
+The final costume pass also passed MotionContinuity. Normal-speed frame time
+averaged 28.17 ms (about 35.5 fps), P95 39.62 ms, at 1280 x 800 under the
+current system load. Further performance tuning is separate from the corrected
+loop snap. Native screenshots were inspected for lower-leg clipping.
+
+Manual walking after following — 28 October 2026
+Arrow keys moved the template pawn without exiting follow mode because the
+manual-takeover check recognized only WASD. Near a stop the follow speed limit
+could reach zero, leaving keyboard movement at the 20 cm/s analog minimum.
+The sanctuary and tour now read the pawn's mapped IA_Move action instead of
+checking a hard-coded key list. All eight keyboard directions restore the
+original 220 cm/s speed, including during pauses and guide speech. The same
+input check handles takeover from voice walking, navigation and fixed views.
+Five native control/motion tests passed; smooth following is preserved.
+Evidence: visual-reviews/2026-10-28-manual-takeover-check.txt.

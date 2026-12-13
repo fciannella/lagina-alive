@@ -14,5 +14,9 @@ public class PipecatRoomTarget : TargetRules
 		DefaultBuildSettings = BuildSettingsVersion.V7;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8;
 		ExtraModuleNames.Add("PipecatRoom");
+		if (Target.Platform == UnrealTargetPlatform.Mac)
+		{
+			PreBuildSteps.Add("bash \"$(ProjectDir)/Plugins/Pipecat/ThirdParty/build-mac-microphone.sh\"");
+		}
 	}
 }

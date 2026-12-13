@@ -1,0 +1,778 @@
+{
+  "note": "Interpretive daily-life staging, not evidence for exact ancient occupants, costumes, routines or animal locations. No figures or livestock inside the cella. Background people are not voiced agents.",
+  "people": [
+    {
+      "id": "arrival_woman",
+      "appearance": "VisitorWoman",
+      "route": [
+        [
+          61.5,
+          51.5,
+          2.75
+        ]
+      ],
+      "yaw": 45,
+      "height": 0.94,
+      "cloth": [
+        0.42,
+        0.23,
+        0.15
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 105,
+      "pause": 9,
+      "companion": "arrival_elder"
+    },
+    {
+      "id": "arrival_elder",
+      "appearance": "ElderMan",
+      "route": [
+        [
+          62.7,
+          52.2,
+          2.75
+        ]
+      ],
+      "yaw": -130,
+      "height": 0.98,
+      "cloth": [
+        0.65,
+        0.6,
+        0.48
+      ],
+      "trim": [
+        0.13,
+        0.22,
+        0.17
+      ],
+      "speed": 105,
+      "pause": 9,
+      "companion": "arrival_woman"
+    },
+    {
+      "id": "approach_attendant",
+      "appearance": "Attendant",
+      "route": [
+        [
+          53,
+          31,
+          0
+        ],
+        [
+          47,
+          23,
+          0
+        ],
+        [
+          44,
+          17,
+          0
+        ],
+        [
+          52,
+          25,
+          0
+        ]
+      ],
+      "yaw": 0,
+      "height": 0.93,
+      "cloth": [
+        0.67,
+        0.63,
+        0.5
+      ],
+      "trim": [
+        0.26,
+        0.13,
+        0.06
+      ],
+      "speed": 92,
+      "pause": 7
+    },
+    {
+      "id": "court_visitor",
+      "appearance": "VisitorMan",
+      "route": [
+        [
+          41,
+          28,
+          0
+        ],
+        [
+          32,
+          16,
+          0
+        ],
+        [
+          25,
+          15,
+          0
+        ],
+        [
+          33,
+          24,
+          0
+        ]
+      ],
+      "yaw": 0,
+      "height": 1.02,
+      "cloth": [
+        0.3,
+        0.34,
+        0.27
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 107,
+      "pause": 5
+    },
+    {
+      "id": "temple_woman",
+      "appearance": "VisitorWoman",
+      "route": [
+        [
+          22,
+          6,
+          0
+        ]
+      ],
+      "yaw": -90,
+      "height": 0.97,
+      "cloth": [
+        0.59,
+        0.46,
+        0.24
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 105,
+      "pause": 9,
+      "companion": "temple_man"
+    },
+    {
+      "id": "temple_man",
+      "appearance": "VisitorMan",
+      "route": [
+        [
+          22,
+          4.6,
+          0
+        ]
+      ],
+      "yaw": 90,
+      "height": 1.04,
+      "cloth": [
+        0.62,
+        0.55,
+        0.41
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 105,
+      "pause": 9,
+      "companion": "temple_woman"
+    },
+    {
+      "id": "altar_attendant",
+      "appearance": "Attendant",
+      "route": [
+        [
+          36,
+          -19,
+          0
+        ],
+        [
+          39,
+          -22,
+          0
+        ],
+        [
+          49,
+          -23,
+          0
+        ],
+        [
+          40,
+          -21,
+          0
+        ]
+      ],
+      "yaw": 0,
+      "height": 0.98,
+      "cloth": [
+        0.73,
+        0.66,
+        0.49
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 87,
+      "pause": 12
+    },
+    {
+      "id": "altar_elder",
+      "appearance": "ElderMan",
+      "route": [
+        [
+          33,
+          -17,
+          0
+        ]
+      ],
+      "yaw": 40,
+      "height": 0.96,
+      "cloth": [
+        0.65,
+        0.6,
+        0.48
+      ],
+      "trim": [
+        0.23,
+        0.18,
+        0.12
+      ],
+      "speed": 105,
+      "pause": 9,
+      "companion": "altar_visitor"
+    },
+    {
+      "id": "altar_visitor",
+      "appearance": "VisitorMan",
+      "route": [
+        [
+          34,
+          -16,
+          0
+        ]
+      ],
+      "yaw": -140,
+      "height": 1.02,
+      "cloth": [
+        0.55,
+        0.35,
+        0.22
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 105,
+      "pause": 9,
+      "companion": "altar_elder"
+    },
+    {
+      "id": "north_walker",
+      "appearance": "VisitorMan",
+      "route": [
+        [
+          -44,
+          17,
+          0
+        ],
+        [
+          -44,
+          4,
+          0
+        ],
+        [
+          -44,
+          -14,
+          0
+        ],
+        [
+          -44,
+          2,
+          0
+        ]
+      ],
+      "yaw": 0,
+      "height": 1.03,
+      "cloth": [
+        0.29,
+        0.35,
+        0.33
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 110,
+      "pause": 7
+    },
+    {
+      "id": "north_woman",
+      "appearance": "VisitorWoman",
+      "route": [
+        [
+          -52,
+          6,
+          0.3
+        ]
+      ],
+      "yaw": 90,
+      "height": 0.95,
+      "cloth": [
+        0.38,
+        0.25,
+        0.19
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 105,
+      "pause": 9,
+      "companion": "north_elder"
+    },
+    {
+      "id": "north_elder",
+      "appearance": "ElderMan",
+      "route": [
+        [
+          -52,
+          7.4,
+          0.3
+        ]
+      ],
+      "yaw": -90,
+      "height": 0.98,
+      "cloth": [
+        0.65,
+        0.6,
+        0.48
+      ],
+      "trim": [
+        0.23,
+        0.18,
+        0.12
+      ],
+      "speed": 105,
+      "pause": 9,
+      "companion": "north_woman"
+    },
+    {
+      "id": "east_walker",
+      "appearance": "Attendant",
+      "route": [
+        [
+          8,
+          -52,
+          0
+        ],
+        [
+          23,
+          -52,
+          0
+        ],
+        [
+          32,
+          -52,
+          0
+        ],
+        [
+          21,
+          -52,
+          0
+        ]
+      ],
+      "yaw": 0,
+      "height": 0.96,
+      "cloth": [
+        0.59,
+        0.52,
+        0.39
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 93,
+      "pause": 9
+    },
+    {
+      "id": "west_visitor",
+      "appearance": "VisitorWoman",
+      "route": [
+        [
+          8,
+          40,
+          0
+        ],
+        [
+          20,
+          36,
+          0
+        ],
+        [
+          30,
+          33,
+          0
+        ],
+        [
+          18,
+          35,
+          0
+        ]
+      ],
+      "yaw": 0,
+      "height": 0.94,
+      "cloth": [
+        0.37,
+        0.37,
+        0.24
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 100,
+      "pause": 5
+    },
+    {
+      "id": "south_attendant",
+      "appearance": "VisitorMan",
+      "route": [
+        [
+          81,
+          -19,
+          0
+        ],
+        [
+          81,
+          -8,
+          0
+        ],
+        [
+          81,
+          2,
+          0
+        ],
+        [
+          81,
+          -8,
+          0
+        ]
+      ],
+      "yaw": 0,
+      "height": 1.0,
+      "cloth": [
+        0.57,
+        0.46,
+        0.29
+      ],
+      "trim": [
+        0.16,
+        0.1,
+        0.06
+      ],
+      "speed": 104,
+      "pause": 10
+    },
+    {
+      "id": "goatherd",
+      "appearance": "ElderMan",
+      "route": [
+        [
+          71,
+          60,
+          0
+        ],
+        [
+          76,
+          60,
+          0
+        ]
+      ],
+      "yaw": 90,
+      "height": 0.97,
+      "cloth": [
+        0.65,
+        0.6,
+        0.48
+      ],
+      "trim": [
+        0.23,
+        0.18,
+        0.12
+      ],
+      "speed": 78,
+      "pause": 16
+    },
+    {
+      "id": "robed_arrival",
+      "appearance": "RobedMan",
+      "route": [
+        [
+          59.8,
+          50.6,
+          2.75
+        ]
+      ],
+      "yaw": 30,
+      "height": 1.03,
+      "cloth": [
+        0.68,
+        0.61,
+        0.47
+      ],
+      "trim": [
+        0.29,
+        0.1,
+        0.065
+      ],
+      "speed": 93,
+      "pause": 12,
+      "companion": "arrival_elder"
+    },
+    {
+      "id": "robed_court_visitor",
+      "appearance": "RobedMan",
+      "route": [
+        [
+          51,
+          30,
+          0
+        ],
+        [
+          46,
+          20,
+          0
+        ],
+        [
+          41,
+          17,
+          0
+        ],
+        [
+          47,
+          25,
+          0
+        ]
+      ],
+      "yaw": -90,
+      "height": 0.99,
+      "cloth": [
+        0.6,
+        0.56,
+        0.44
+      ],
+      "trim": [
+        0.12,
+        0.21,
+        0.19
+      ],
+      "speed": 94,
+      "pause": 9
+    }
+  ],
+  "animals": [
+    {
+      "route": [
+        [
+          71,
+          64,
+          0
+        ],
+        [
+          73,
+          66,
+          0
+        ],
+        [
+          70,
+          66,
+          0
+        ]
+      ],
+      "coat": [
+        0.58,
+        0.49,
+        0.36
+      ],
+      "size": 1.0,
+      "phase": 0.3,
+      "yaw": 20
+    },
+    {
+      "route": [
+        [
+          75,
+          65,
+          0
+        ],
+        [
+          77,
+          63,
+          0
+        ],
+        [
+          75,
+          62,
+          0
+        ]
+      ],
+      "coat": [
+        0.22,
+        0.16,
+        0.1
+      ],
+      "size": 0.9,
+      "phase": 2.0,
+      "yaw": 160
+    },
+    {
+      "route": [
+        [
+          69,
+          62,
+          0
+        ],
+        [
+          68,
+          65,
+          0
+        ],
+        [
+          70,
+          64,
+          0
+        ]
+      ],
+      "coat": [
+        0.69,
+        0.64,
+        0.51
+      ],
+      "size": 0.78,
+      "phase": 4.0,
+      "yaw": -60
+    }
+  ],
+  "amphorae": [
+    {
+      "position": [
+        52,
+        31,
+        0
+      ],
+      "color": [
+        0.4,
+        0.2,
+        0.1
+      ],
+      "size": 1.0
+    },
+    {
+      "position": [
+        52.6,
+        31.2,
+        0
+      ],
+      "color": [
+        0.53,
+        0.29,
+        0.15
+      ],
+      "size": 0.8
+    },
+    {
+      "position": [
+        51.8,
+        31.7,
+        0
+      ],
+      "color": [
+        0.31,
+        0.16,
+        0.09
+      ],
+      "size": 0.9
+    },
+    {
+      "position": [
+        39,
+        -23,
+        0
+      ],
+      "color": [
+        0.48,
+        0.26,
+        0.13
+      ],
+      "size": 1.0
+    },
+    {
+      "position": [
+        39.7,
+        -23,
+        0
+      ],
+      "color": [
+        0.37,
+        0.18,
+        0.09
+      ],
+      "size": 0.8
+    },
+    {
+      "position": [
+        76,
+        59,
+        0
+      ],
+      "color": [
+        0.45,
+        0.24,
+        0.13
+      ],
+      "size": 1.1
+    },
+    {
+      "position": [
+        76.5,
+        59.6,
+        0
+      ],
+      "color": [
+        0.51,
+        0.28,
+        0.14
+      ],
+      "size": 0.75
+    },
+    {
+      "position": [
+        -52,
+        9,
+        0.3
+      ],
+      "color": [
+        0.43,
+        0.21,
+        0.11
+      ],
+      "size": 0.85
+    }
+  ]
+}

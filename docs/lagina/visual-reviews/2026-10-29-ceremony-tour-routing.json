@@ -1,0 +1,79 @@
+[
+  {
+    "text": "Avvia la processione della chiave.",
+    "ok": true,
+    "reply": {
+      "language": "it",
+      "question": false,
+      "action": "avatar",
+      "confidence": 1,
+      "destination": "",
+      "avatar": {
+        "action": "procession",
+        "mode": "start"
+      },
+      "speech": ""
+    }
+  },
+  {
+    "text": "Leave three pomegranates on the altar.",
+    "ok": true,
+    "reply": {
+      "language": "en",
+      "question": false,
+      "action": "avatar",
+      "confidence": 1,
+      "destination": "",
+      "avatar": {
+        "action": "place_pomegranate",
+        "mode": "altar",
+        "count": 3
+      },
+      "speech": ""
+    }
+  },
+  {
+    "text": "Arrête la procession.",
+    "ok": true,
+    "reply": {
+      "language": "fr",
+      "question": false,
+      "action": "avatar",
+      "confidence": 1,
+      "destination": "",
+      "avatar": {
+        "action": "procession",
+        "mode": "stop"
+      },
+      "speech": ""
+    }
+  },
+  {
+    "text": "Annulla l’ultima posa.",
+    "ok": true,
+    "reply": {
+      "language": "it",
+      "question": false,
+      "action": "avatar",
+      "confidence": 1,
+      "destination": "",
+      "avatar": {
+        "action": "undo_placement"
+      },
+      "speech": ""
+    }
+  },
+  {
+    "text": "Was the key the key to the Underworld?",
+    "ok": true,
+    "reply": {
+      "language": "en",
+      "question": true,
+      "action": "question",
+      "confidence": 1,
+      "destination": "",
+      "avatar": null,
+      "speech": "We don’t know that. Inscriptions attest a key-bearing procession and a prestigious female office called the kleidophoros, but the key’s exact meaning is uncertain; calling it a key to the Underworld goes beyond the evidence."
+    }
+  }
+]

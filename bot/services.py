@@ -15,9 +15,13 @@ from pipecat.frames.frames import (
     TranscriptionFrame,
 )
 from pipecat.processors.frame_processor import FrameDirection
+from pipecat.services.assemblyai.stt import AssemblyAISTTService
 from pipecat.services.cartesia.tts import CartesiaTTSService
 from pipecat.services.deepgram.flux.stt import DeepgramFluxSTTService
 from pipecat.services.openai.llm import OpenAILLMService
+from pipecat.services.openrouter.llm import OpenRouterLLMService
+from pipecat.services.stt_service import STTService
+from pipecat.services.tts_service import TTSService
 from pipecat.turns.user_start import MinWordsUserTurnStartStrategy
 from pipecat.turns.user_stop import ExternalUserTurnStopStrategy
 from pipecat.turns.user_turn_strategies import UserTurnStrategies
@@ -37,6 +41,7 @@ from config import (
     Character,
     Settings,
 )
+from openrouter_tts import OpenRouterTTSService
 from room import SCULPTURES
 
 
@@ -55,8 +60,19 @@ class PhoneLLMService(OpenAILLMService):
 
 
 def llm(settings: Settings, system_prompt: str) -> OpenAILLMService:
-    """One character's LLM, with the character's prompt as its system prompt: PhoneLLM at
-    temperature 0, as the kitchen table has it, or OpenAI."""
+    """One character's LLM through OpenRouter, OpenAI, or the optional PhoneLLM endpoint."""
+    if settings.llm_provider == "openrouter":
+        # Luna must spend the short reply budget on speech, not hidden reasoning.
+        luna = settings.llm_model in ("openai/gpt-6-luna", "openai/gpt-5.6-luna")
+        return OpenRouterLLMService(
+            api_key=settings.llm_api_key,
+            settings=OpenRouterLLMService.Settings(
+                model=settings.llm_model,
+                system_instruction=system_prompt,
+                max_tokens=LLM_TOKENS,
+                extra={"extra_body": {"reasoning": {"effort": "none"}}} if luna else {},
+            ),
+        )
     if not settings.phonellm:
         reasoning = settings.llm_model.startswith(OPENAI_REASONING_MODELS)
         return OpenAILLMService(
@@ -109,14 +125,39 @@ class FluxSTTService(DeepgramFluxSTTService):
         await super().push_frame(frame, direction)
 
 
+class RoomAssemblyAISTTService(AssemblyAISTTService):
+    """Keep final words and the turn end through the interruption they can trigger.
+
+    AssemblyAI supplies partials and turn ends. The room's MinWords start strategy
+    still decides whether speech is enough to interrupt other characters.
+    """
+
+    async def push_frame(
+        self, frame: Frame, direction: FrameDirection = FrameDirection.DOWNSTREAM
+    ) -> None:
+        if isinstance(frame, (TranscriptionFrame, ProposedUserStoppedSpeakingFrame)):
+            frame.interruptible = False
+        await super().push_frame(frame, direction)
+
+
 def keyterms(cast: Sequence[Character]) -> list[str]:
-    """What Flux listens out for: the characters' names, and the house's rooms and things."""
+    """What the STT provider listens out for: the characters' names, and the house's rooms and things."""
     sculptures = [s.removeprefix("the ") for s in SCULPTURES]
     return [c.name for c in cast] + list(STT_KEYTERMS) + sculptures
 
 
-def stt(settings: Settings, cast: Sequence[Character]) -> FluxSTTService:
-    """Deepgram Flux: the user's words, and when their turn ends (with `turn_strategies`)."""
+def stt(settings: Settings, cast: Sequence[Character]) -> STTService:
+    """Streaming transcription with provider-controlled turn ends."""
+    if settings.stt_provider == "assemblyai":
+        return RoomAssemblyAISTTService(
+            api_key=settings.assemblyai_api_key,
+            vad_force_turn_endpoint=False,
+            settings=RoomAssemblyAISTTService.Settings(
+                model=settings.assemblyai_model,
+                keyterms_prompt=keyterms(cast),
+                format_turns=False,
+            ),
+        )
     return FluxSTTService(
         api_key=settings.deepgram_api_key,
         settings=FluxSTTService.Settings(model=DEEPGRAM_MODEL, keyterm=keyterms(cast)),
@@ -124,21 +165,28 @@ def stt(settings: Settings, cast: Sequence[Character]) -> FluxSTTService:
 
 
 def turn_strategies() -> UserTurnStrategies:
-    """The user's turns, with Flux (`stt`) deciding when each ends.
+    """The user's turns, with the STT provider deciding when each ends.
 
-    Flux would have its own turn starts open turns too, but in a room of six, a laugh would
-    then stop the whole table. Instead, while anyone at the table is talking, it takes a couple
-    of words to take the floor: a laugh or an "mm" doesn't. When they're quiet, one word does."""
+    A provider's speech-start event alone must not interrupt the table. While anyone is
+    talking, it takes a couple of words to take the floor: a laugh or an "mm" doesn't.
+    When they're quiet, one word does."""
     return UserTurnStrategies(
         start=[MinWordsUserTurnStartStrategy(min_words=MIN_WORDS_TO_INTERRUPT)],
         stop=[ExternalUserTurnStopStrategy()],
     )
 
 
-def tts(settings: Settings, character: Character) -> CartesiaTTSService:
+def tts(settings: Settings, character: Character) -> TTSService:
     """A character's own voice. Its audio goes to the transport destination named after them:
     their own channel of the game's audio (`mixer.py`), which plays it from their head, so
     several of them can speak at once, each from where they are."""
+    if settings.tts_provider == "openrouter":
+        return OpenRouterTTSService(
+            api_key=settings.tts_api_key,
+            model=settings.tts_model,
+            voice=settings.tts_voices[character.id],
+            transport_destination=character.id,
+        )
     return CartesiaTTSService(
         api_key=settings.cartesia_api_key,
         settings=CartesiaTTSService.Settings(voice=character.voice),

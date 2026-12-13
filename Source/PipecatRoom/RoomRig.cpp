@@ -76,6 +76,7 @@ enum class EArms : uint8
 	Stir,
 	Water,
 	Hold,
+	CarryStaff,
 	Offer,
 	Eat,
 	DancePump,
@@ -386,6 +387,13 @@ FArmTarget ArmPose(EArms Arms, int32 Side, const FBody& B)
 		T.Fingers = F * 0.8f - U * 0.4f;
 		T.Palm = -Out;
 		T.Curl = 0.7f;
+		break;
+	case EArms::CarryStaff:
+		T.Hand = At(Shoulder, 25.f, -20.f, 12.f);
+		T.Pole = At(Shoulder, -2.f, -38.f, 22.f);
+		T.Fingers = F;
+		T.Palm = -Out;
+		T.Curl = .88f;
 		break;
 	case EArms::Hold:
 		// Holding something in front of them.
@@ -967,6 +975,11 @@ void RoomRig::Apply(FCompactPose& Pose, const FRoomPoseInput& In)
 			const float W = Dance * FMath::Max(0.0f, 1.0f - Taken);
 			Blend.Add(ArmPose(DanceArms, Side, Body), W);
 			Taken += W;
+		}
+		if (Side == 1 && In.CeremonialCarry > 0.f)
+		{
+			const float W=In.CeremonialCarry*FMath::Max(0.f,1.f-Taken);
+			Blend.Add(ArmPose(EArms::CarryStaff,Side,Body),W);Taken+=W;
 		}
 		if (Side == 1 && In.Hold > 0.0f)
 		{

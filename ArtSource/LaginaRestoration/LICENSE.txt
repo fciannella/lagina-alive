@@ -1,0 +1,11 @@
+Restoration design atlases, inferred depths and derived SM_FriezeRestored_* meshes:
+Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Based on Francesco Bini's CC BY-SA 4.0 museum photographs of the Lagina friezes.
+Reference photographs, authors, file URLs and selected generated-image hashes are
+recorded in restoration-sources.json and docs/lagina/FRIEZE-CREDITS.md.
+Changes: AI-assisted complete scene proposals, restored anatomy and added groups;
+cropped row selection and single-view inferred shallow relief meshes. These are
+artistic reconstructions, not authenticated ancient originals or measured scans.
+Unrelated code and architectural assets retain their existing licences.

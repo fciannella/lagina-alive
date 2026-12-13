@@ -1,0 +1,522 @@
+[
+  {
+    "text": "Walk straight",
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "gait": "walk"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Walk straight for a bit.",
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "distance_m": 2
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Okay, can you walk— can you keep walking forward?",
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Can you, can you walk a little bit out of this room?",
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Get out of this room.",
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Keep walking. Get out of this room.",
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Run faster",
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "gait": "run"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Can you run, make it faster?",
+    "expected": [
+      {
+        "action": "pace",
+        "gait": "run"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "moving",
+    "memory": []
+  },
+  {
+    "text": "Keep walking",
+    "expected": [
+      {
+        "action": "pace",
+        "gait": "walk"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "moving",
+    "memory": []
+  },
+  {
+    "text": "Go inside the temple, but faster.",
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "cella",
+        "gait": "run"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "court",
+    "memory": []
+  },
+  {
+    "text": "Run to the altar very fast.",
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar",
+        "gait": "run"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "court",
+    "memory": []
+  },
+  {
+    "text": "Step up to the altar",
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "court",
+    "memory": []
+  },
+  {
+    "text": "Step up, go up the altar.",
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_platform"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "altar",
+    "memory": []
+  },
+  {
+    "text": "The staircase of the altar, I mean.",
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_steps"
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "altar",
+    "memory": [
+      {
+        "utterance": "Take me to the altar",
+        "actions": [
+          {
+            "action": "go_to",
+            "destination": "altar",
+            "gait": "walk"
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "text": "Go outside, then turn left",
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "building"
+      },
+      {
+        "action": "turn",
+        "yaw": -90
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Turn left thirty degrees and walk forward two metres",
+    "expected": [
+      {
+        "action": "turn",
+        "yaw": -30
+      },
+      {
+        "action": "move",
+        "direction": "forward",
+        "distance_m": 2
+      }
+    ],
+    "kind": "actions",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Can you jump on the altar?",
+    "expected": [],
+    "kind": "clarify",
+    "language": "en",
+    "scene": "altar",
+    "memory": []
+  },
+  {
+    "text": "Walk out of this room",
+    "expected": [],
+    "kind": "clarify",
+    "language": "en",
+    "scene": "court",
+    "memory": []
+  },
+  {
+    "text": "Why did people walk to the altar?",
+    "expected": [],
+    "kind": "handoff",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "He said \"run forward\". What does that mean?",
+    "expected": [],
+    "kind": "handoff",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Don't walk to the altar",
+    "expected": [],
+    "kind": "handoff",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Could you start the guided tour?",
+    "expected": [],
+    "kind": "handoff",
+    "language": "en",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Vorrei uscire da questa stanza",
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      }
+    ],
+    "kind": "actions",
+    "language": "it",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Vai avanti ancora un pochino",
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "distance_m": 2
+      }
+    ],
+    "kind": "actions",
+    "language": "it",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Corri fino alla cima delle scale dell’altare",
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_platform",
+        "gait": "run"
+      }
+    ],
+    "kind": "actions",
+    "language": "it",
+    "scene": "altar",
+    "memory": []
+  },
+  {
+    "text": "La scala, intendevo quella",
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_steps"
+      }
+    ],
+    "kind": "actions",
+    "language": "it",
+    "scene": "altar",
+    "memory": [
+      {
+        "utterance": "Portami all’altare",
+        "actions": [
+          {
+            "action": "go_to",
+            "destination": "altar",
+            "gait": "walk"
+          }
+        ],
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "text": "Sors de cette pièce puis tourne à droite",
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      },
+      {
+        "action": "turn",
+        "yaw": 90
+      }
+    ],
+    "kind": "actions",
+    "language": "fr",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Camina hasta la parte superior de las escaleras del altar",
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_platform"
+      }
+    ],
+    "kind": "actions",
+    "language": "es",
+    "scene": "altar",
+    "memory": []
+  },
+  {
+    "text": "Geh geradeaus ein kleines Stück",
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "distance_m": 2
+      }
+    ],
+    "kind": "actions",
+    "language": "de",
+    "scene": "cella",
+    "memory": []
+  },
+  {
+    "text": "Make it night with moonlight and torches",
+    "language": "en",
+    "scene": "court",
+    "memory": [],
+    "kind": "actions",
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ]
+  },
+  {
+    "text": "Can I see the sanctuary by moonlight?",
+    "language": "en",
+    "scene": "court",
+    "memory": [],
+    "kind": "actions",
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ]
+  },
+  {
+    "text": "Bring back daylight",
+    "language": "en",
+    "scene": "court",
+    "memory": [],
+    "kind": "actions",
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "day"
+      }
+    ]
+  },
+  {
+    "text": "Accendi le torce e fammi vedere il tempio di notte",
+    "language": "it",
+    "scene": "court",
+    "memory": [],
+    "kind": "actions",
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ]
+  },
+  {
+    "text": "Torniamo alla luce del giorno",
+    "language": "it",
+    "scene": "court",
+    "memory": [],
+    "kind": "actions",
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "day"
+      }
+    ]
+  },
+  {
+    "text": "Montre-moi le temple au clair de lune",
+    "language": "fr",
+    "scene": "court",
+    "memory": [],
+    "kind": "actions",
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ]
+  },
+  {
+    "text": "Quiero ver el templo de noche",
+    "language": "es",
+    "scene": "court",
+    "memory": [],
+    "kind": "actions",
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ]
+  },
+  {
+    "text": "Zeig mir den Tempel bei Nacht",
+    "language": "de",
+    "scene": "court",
+    "memory": [],
+    "kind": "actions",
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ]
+  },
+  {
+    "text": "Did people worship Hecate at night?",
+    "language": "en",
+    "scene": "court",
+    "memory": [],
+    "kind": "handoff",
+    "expected": []
+  },
+  {
+    "text": "Do not make it night",
+    "language": "en",
+    "scene": "court",
+    "memory": [],
+    "kind": "handoff",
+    "expected": []
+  },
+  {
+    "text": "What would the sanctuary have looked like by torchlight?",
+    "language": "en",
+    "scene": "court",
+    "memory": [],
+    "kind": "handoff",
+    "expected": []
+  }
+]

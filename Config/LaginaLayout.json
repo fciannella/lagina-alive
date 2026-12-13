@@ -1,0 +1,436 @@
+{
+  "title": "Lagina — Sanctuary of Hecate",
+  "phase": "Early Imperial period — working reconstruction",
+  "units": "metres",
+  "coordinate_system": "Local plan coordinates: +X right and +Y down on the excavation plan; not georeferenced",
+  "calibration": {
+    "source": "PAU sanctuary plan",
+    "pixels_per_metre": 7.92,
+    "origin_pixels": [
+      604,
+      660
+    ]
+  },
+  "temple": {
+    "center": [
+      0,
+      0
+    ],
+    "platform": [
+      28.0,
+      21.3
+    ],
+    "steps": 5,
+    "step_rise": 0.3,
+    "step_tread": 0.44,
+    "columns_short": 8,
+    "columns_long": 11,
+    "shaft_height": 6.8,
+    "column_radius": 0.45,
+    "base_height": 0.5,
+    "capital_height": 1.1,
+    "entablature_height": 2.2,
+    "roof_rise": 2.8
+  },
+  "altar": {
+    "center": [
+      47.0,
+      -9.0
+    ],
+    "size": [
+      17.0,
+      15.0
+    ],
+    "yaw": -15.0,
+    "floor": 1.8,
+    "column_height": 4.5
+  },
+  "propylon": {
+    "center": [
+      57.5,
+      44.5
+    ],
+    "size": [
+      12.0,
+      15.0
+    ],
+    "floor": 2.75,
+    "outer_steps": 3,
+    "inner_steps": 10,
+    "step_tread": 0.44
+  },
+  "stoas": [
+    {
+      "id": "north",
+      "start": [
+        -56,
+        -61
+      ],
+      "end": [
+        -56,
+        54
+      ],
+      "width": 8,
+      "floor": 0.3
+    },
+    {
+      "id": "east",
+      "start": [
+        -56,
+        -61
+      ],
+      "end": [
+        89,
+        -61
+      ],
+      "width": 8,
+      "floor": 0.3
+    },
+    {
+      "id": "south",
+      "start": [
+        89,
+        -61
+      ],
+      "end": [
+        89,
+        20
+      ],
+      "width": 8,
+      "floor": 0.3
+    },
+    {
+      "id": "west",
+      "start": [
+        -51,
+        61
+      ],
+      "end": [
+        52,
+        42
+      ],
+      "width": 9,
+      "floor": 2.75
+    }
+  ],
+  "spawn": {
+    "location": [
+      57.5,
+      55.9,
+      1.925
+    ],
+    "yaw": -90
+  },
+  "landmarks": [
+    {
+      "id": "entrance",
+      "name": "Monumental entrance",
+      "location": [
+        57.5,
+        44.3,
+        2.75
+      ],
+      "look_at": [
+        57.5,
+        50.5,
+        6.0
+      ],
+      "aliases": [
+        "entrance",
+        "gateway",
+        "propylon",
+        "gate",
+        "start"
+      ]
+    },
+    {
+      "id": "temple",
+      "name": "Temple of Hecate",
+      "location": [
+        18,
+        0,
+        0
+      ],
+      "look_at": [
+        0,
+        0,
+        7
+      ],
+      "aliases": [
+        "temple",
+        "hecate",
+        "hekate"
+      ]
+    },
+    {
+      "id": "altar",
+      "name": "Altar",
+      "location": [
+        35,
+        -6,
+        0
+      ],
+      "look_at": [
+        47,
+        -9,
+        3
+      ],
+      "aliases": [
+        "altar",
+        "sacrifice",
+        "sacrificial"
+      ]
+    },
+    {
+      "id": "portico",
+      "name": "Temple portico",
+      "location": [
+        7.8,
+        0,
+        1.5
+      ],
+      "look_at": [
+        0,
+        0,
+        5
+      ],
+      "aliases": [
+        "portico",
+        "pronaos",
+        "porch"
+      ]
+    },
+    {
+      "id": "cella",
+      "name": "Inner chamber",
+      "location": [
+        -3.5,
+        0,
+        1.5
+      ],
+      "look_at": [
+        -7,
+        0,
+        3
+      ],
+      "aliases": [
+        "inside",
+        "inner chamber",
+        "cella",
+        "naos",
+        "interior"
+      ]
+    },
+    {
+      "id": "north",
+      "name": "North colonnade",
+      "location": [
+        -55,
+        4,
+        0.3
+      ],
+      "look_at": [
+        -55,
+        -25,
+        3
+      ],
+      "aliases": [
+        "north",
+        "northern"
+      ]
+    },
+    {
+      "id": "east",
+      "name": "East colonnade",
+      "location": [
+        15,
+        -60,
+        0.3
+      ],
+      "look_at": [
+        40,
+        -60,
+        3
+      ],
+      "aliases": [
+        "east",
+        "eastern"
+      ]
+    },
+    {
+      "id": "west",
+      "name": "West colonnade",
+      "location": [
+        3,
+        50,
+        2.75
+      ],
+      "look_at": [
+        -25,
+        56,
+        4
+      ],
+      "aliases": [
+        "west",
+        "western",
+        "stoa",
+        "colonnade",
+        "columns"
+      ]
+    },
+    {
+      "id": "south_gate",
+      "name": "South gateway",
+      "location": [
+        95.15,
+        -25.0,
+        -0.26
+      ],
+      "look_at": [
+        96.0,
+        -25.0,
+        5.6
+      ],
+      "aliases": [
+        "south gateway",
+        "southern gateway",
+        "south gate",
+        "southern gate",
+        "south propylon",
+        "southern propylon",
+        "porta sud",
+        "ingresso sud",
+        "propileo sud"
+      ]
+    }
+  ],
+  "evidence": {
+    "documented": [
+      "Eight by eleven outer temple columns",
+      "Five platform steps",
+      "Corinthian peristyle and Ionic pronaos",
+      "Deep pronaos and approximately square cella",
+      "Angled west stoa and apsidal monumental entrance",
+      "Propylon: four outer and two inner Ionic columns, three outer and ten inner steps, side doorway into the stoa",
+      "Paved processional connection from the propylon toward the altar",
+      "Altar: surrounding colonnade, outer parapet, northwest stair and small external altars",
+      "Stoa: smooth lower shafts, fluted upper shafts, Doric entablature, masonry rear wall, compacted-earth and marble-chip floor",
+      "Spectator seating in front of the west stoa",
+      "South propylon: 6.14 × 3.47 m stylobate, three baseless Doric columns, two doorways into the stoa, three west and seven east side steps, two threshold steps"
+    ],
+    "approximate": [
+      "Footprints traced from published raster plan",
+      "28 x 21.3 m interpreted as overall stepped footprint from scaled elevations; published stylobate terminology varies",
+      "Column and roof heights scaled from published elevation",
+      "Altar and propylon dimensions traced from plan",
+      "South gateway 5.23 m column height and 1.275 m entablature follow the 2015 scholarly reconstruction, whose missing capitals/upper drums are themselves proposed"
+    ],
+    "provisional": [
+      "Early Imperial period as a coherent working phase, not a dated snapshot",
+      "Stoa roof heights and terrace levels",
+      "Roof colour and surface finishes",
+      "Photo-informed carved capitals, ornamental bands and coffer motifs; restored profiles and motif arrangement are provisional",
+      "Court paving extent, paths, distant hills and vegetation",
+      "Gateway floor 2.75 m, tread/rise dimensions, curved roof, exterior embankment and side-door alignment are working restorations",
+      "Processional paving width, straight alignment and individual stone joints are interpretive",
+      "Altar colonnade spacing, height, reused Corinthian profiles, parapet proportions and four small altar placements are provisional",
+      "Five spectator seating tiers and stair aisles restore use, not a measured seating survey; north-stoa details provisionally extended to other stoas",
+      "South gateway placement at local [92.8,-25], absolute porch level -0.26 m, 28 cm risers, 42 cm treads and surrounding graded terrain; fine sculpture and tile details are interpretive"
+    ],
+    "excluded": [
+      "Later church shown between temple and altar",
+      "Modern site shelter, visitor paths, fences, storage of fallen blocks and farmhouse"
+    ]
+  },
+  "sources": [
+    "https://www.pau.edu.tr/lagina/tr/sayfa/lagina-hekate-kutsal-alani-plani",
+    "https://www.pau.edu.tr/lagina/tr/sayfa/hekate-tapinagi",
+    "https://www.tu.berlin/hbd/forschung/projekte/laufende-projekte/der-hekate-tempel-in-lagina",
+    "https://brill.com/display/book/9789004461277/BP000015.xml",
+    "https://mugla.ktb.gov.tr/TR-177740/lagina.html",
+    "https://www.pau.edu.tr/lagina/tr/sayfa/propylonlar",
+    "https://www.pau.edu.tr/lagina/tr/sayfa/altar",
+    "https://www.pau.edu.tr/lagina/tr/sayfa/stoalar",
+    "https://dergipark.org.tr/en/download/article-file/929075"
+  ],
+  "photo_reference_directory": "../Lagina",
+  "photo_groups": {
+    "site_and_terrain": [
+      "IMG_2777",
+      "IMG_2781",
+      "IMG_2784",
+      "IMG_2785",
+      "IMG_2786",
+      "IMG_2787",
+      "IMG_2788",
+      "IMG_2793",
+      "IMG_2804",
+      "IMG_2815",
+      "IMG_2817",
+      "IMG_2821"
+    ],
+    "entrance_columns_steps_and_paving": [
+      "IMG_2780",
+      "IMG_2806",
+      "IMG_2808",
+      "IMG_2809",
+      "IMG_2810",
+      "IMG_2811",
+      "IMG_2812",
+      "IMG_2813",
+      "IMG_2814",
+      "IMG_2816",
+      "IMG_2818",
+      "IMG_2819",
+      "IMG_2820"
+    ],
+    "carved_architecture": [
+      "IMG_2789",
+      "IMG_2790",
+      "IMG_2791",
+      "IMG_2792",
+      "IMG_2805",
+      "IMG_2807"
+    ],
+    "coffered_ceiling_fragments": [
+      "IMG_2794",
+      "IMG_2795",
+      "IMG_2796",
+      "IMG_2797",
+      "IMG_2798",
+      "IMG_2799",
+      "IMG_2800",
+      "IMG_2801",
+      "IMG_2802",
+      "IMG_2803"
+    ]
+  },
+  "processional_path": [
+    [
+      57.5,
+      35.6
+    ],
+    [
+      35,
+      -6
+    ]
+  ],
+  "south_gateway": {
+    "center": [
+      92.8,
+      -25.0
+    ],
+    "floor": -0.26,
+    "stylobate": [
+      6.14,
+      3.47
+    ],
+    "column_height": 5.23,
+    "column_lower_diameter": 0.715,
+    "axial_spacing": 2.6,
+    "east_steps": 7,
+    "west_steps": 3,
+    "source": "Büyüközer 2015, figs. 2, 7–9; pp. 70, 75–77",
+    "status": "Published reconstruction; placement and absolute terrain levels are approximate"
+  }
+}

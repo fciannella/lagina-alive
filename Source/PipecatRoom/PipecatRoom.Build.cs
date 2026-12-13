@@ -11,14 +11,20 @@ public class PipecatRoom : ModuleRules
 	public PipecatRoom(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+		// Several room sources use the same file-local helper names. Keep their
+		// translation units separate as new sanctuary sources are added.
+		bUseUnity = false;
 
 		PublicDependencyModuleNames.AddRange(new string[] {
 			"AnimationCore",
+			"AnimGraphRuntime",
 			"Core",
 			"CoreUObject",
 			"Engine",
 			"Json",
 			"MediaAssets",
+			"NavigationSystem",
+			"AIModule",
 			"Pipecat",
 			"ProceduralMeshComponent",
 			"Slate",
@@ -29,8 +35,15 @@ public class PipecatRoom : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] {
 			"ApplicationCore",
 			"InputCore",
+			"EnhancedInput",
 			"InputDevice",
+			"HairStrandsCore",
+			"RenderCore", // Native visual review reports the actual dynamic render scale.
 		});
+		if (Target.Platform == UnrealTargetPlatform.Linux)
+		{
+			PrivateDependencyModuleNames.Add("RHI");
+		}
 		if (Target.Platform == UnrealTargetPlatform.Win64)
 		{
 			PublicSystemLibraries.AddRange(new string[] { "hid.lib", "setupapi.lib" });

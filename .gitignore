@@ -12,6 +12,11 @@ Plugins/*/Intermediate/
 !/Content/Splash/
 !/Content/Movies/
 
+# Asset authoring workspace. Credits for the rendered studies are tracked.
+/ArtSource/
+.DS_Store
+__pycache__/
+
 # Built by Plugins/Pipecat/ThirdParty/build-windows.ps1 or build-linux.sh.
 Plugins/Pipecat/ThirdParty/build/
 Plugins/Pipecat/ThirdParty/Linux/
@@ -33,9 +38,15 @@ Plugins/Streamline*/
 
 # The bot's virtual environment, caches and secrets.
 bot/.venv/
-bot/.env
-bot/__pycache__/
-bot/**/__pycache__/
+.env
+.env.*
+*.env
+!.env.example
 bot/.pytest_cache/
 bot/.ruff_cache/
 bot/logs/
+
+# Local browser build and deployment settings.
+node_modules/
+.vercel/
+/deploy/vercel/dist/

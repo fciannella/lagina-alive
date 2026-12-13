@@ -1,0 +1,36 @@
+Natural-language movement planner — 29 October 2026
+Native Apple Silicon / Unreal 5.8.4 / Pipecat 1.12.0 / configured OpenRouter Luna.
+
+Build: PipecatRoomEditor Mac Development succeeded.
+Python: 229 targeted movement, tour, language, streaming and encounter tests passed.
+Ruff: movement_planner.py, avatar_controls.py, evaluate_movement_planner.py and new tests pass.
+Pyright: movement_planner.py and avatar_controls.py pass.
+Live provider evaluation: 29/29 cases passed using the configured model and strict schema.
+Model interpretation latency (recognition/network audio excluded): min 1.074s, median 1.348s, max 2.339s.
+Languages evaluated: English, Italian, French, Spanish, German.
+Examples include actual failed session phrases, disfluencies, contextual exits, pace, relative distance, named stairs, corrections, sequences, negations and historical-question handoff.
+
+Unreal checks:
+- Existing AvatarNavigation, AvatarValidation, CameraAndMovement, MouseRelease, VoiceParsing, ManualTakeover and MotionContinuity passed in the first functional run.
+- New MovementPlanner initially caught residual input after Stop. StopWalking now consumes pending pawn movement before clearing velocity.
+- Final targeted run: AvatarValidation, CameraAndMovement and MovementPlanner all passed.
+- New planner test identifies the enclosed cella from actual feet position; resolves its doorway exit; waits for arrival before turning; accepts a pace update without losing the original sequence; exits the temple to the court; climbs the physical altar stairs to its raised platform; rejects duplicate/stale/invalid plans and active-tour movement; cancels queued actions on stop or wall collision.
+- Displacement after stop in the final run: 0.00 cm.
+- The final build also prevents a queued plan from starting while captured mouse-look remains active.
+
+Protocol: avatar-state at 2 Hz, request IDs and cancellation epochs, at most four actions, avatar-result acceptance/progress/completion/cancellation/failure.
+Current-room exits resolve in Unreal; the model does not supply arbitrary coordinates. New interaction regions match reconstructed geometry, not new historical evidence.
+Pace-only updates preserve the current journey and its pending steps. Guide/dialogue routing has no separate authority to start free movement after a planner handoff.
+
+No synthetic microphone recording was used. Language evaluation used text; native tests executed physical movement. Acoustic AEC quality still depends on the room and audio setup.
+Not every possible sentence or unsupported physical ability is guaranteed: unresolved references ask for clarification; walking through walls, furniture climbing and desktop control are not added.
+
+Logs:
+/tmp/lagina-planner-build.log
+/tmp/lagina-planner-native-tests.log
+/tmp/lagina-planner-final-native-tests.log
+/tmp/lagina-movement-final-evaluation.log
+/tmp/lagina-planner-live.log
+/tmp/lagina-planner-bot.log
+
+Live restart verified: Unreal and the updated bot are connected on localhost:7861; AssemblyAI connected; MacBook microphone active with Apple voice-processing echo cancellation; 9/9 original destinations reachable. Actual runtime plans were submitted, accepted, started and completed after launch, confirming the live state/model/wire/execution path.

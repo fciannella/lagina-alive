@@ -13,6 +13,7 @@
 #include "RoomSubsystem.generated.h"
 
 class ARoomHouse;
+class ALaginaSanctuary;
 class ARoomStage;
 class SWidget;
 class UMediaPlayer;
@@ -80,6 +81,7 @@ private:
 	void HandleLogoFailed(FString Url);
 
 	TWeakObjectPtr<ARoomHouse> House;
+	TWeakObjectPtr<ALaginaSanctuary> Sanctuary;
 	TWeakObjectPtr<ARoomStage> Stage;
 
 	UPROPERTY()

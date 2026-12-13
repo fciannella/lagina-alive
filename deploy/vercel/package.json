@@ -1,0 +1,17 @@
+{
+  "name": "lagina-preview",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "build": "vite build && mkdir -p dist/licenses && cp node_modules/@nvidia/ov-web-rtc/LICENSE.txt dist/licenses/nvidia-ov-web-rtc.txt",
+    "start:local": "node local.mjs"
+  },
+  "dependencies": {
+    "@nvidia/nvcf-proxy": "file:vendor/nvcf-proxy.tgz",
+    "@nvidia/ov-web-rtc": "6.8.4"
+  },
+  "devDependencies": {
+    "vite": "6.4.6"
+  }
+}

@@ -1,0 +1,124 @@
+[
+  {
+    "language": "it",
+    "utterance": "Potresti farmi correre per cinque metri in avanti?",
+    "tour_active": false,
+    "expected": "move",
+    "action": "move",
+    "avatar": {
+      "action": "move",
+      "direction": "forward",
+      "gait": "run",
+      "distance_m": 5
+    },
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 2.41
+  },
+  {
+    "language": "fr",
+    "utterance": "Tourne mon regard de trente degrés vers la gauche.",
+    "tour_active": false,
+    "expected": "turn",
+    "action": "turn",
+    "avatar": {
+      "action": "turn",
+      "yaw": -30,
+      "pitch": 0
+    },
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 1.94
+  },
+  {
+    "language": "de",
+    "utterance": "Bring mich bitte laufend zum Altar.",
+    "tour_active": false,
+    "expected": "go_to",
+    "action": "go_to",
+    "avatar": {
+      "action": "go_to",
+      "destination": "altar",
+      "gait": "run"
+    },
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 2.22
+  },
+  {
+    "language": "es",
+    "utterance": "Quiero ver a través de los ojos de mi avatar.",
+    "tour_active": false,
+    "expected": "view",
+    "action": "view",
+    "avatar": {
+      "action": "view",
+      "mode": "first_person"
+    },
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 2.4
+  },
+  {
+    "language": "en",
+    "utterance": "Show the west frieze close-up.",
+    "tour_active": false,
+    "expected": "detail",
+    "action": "detail",
+    "avatar": {
+      "action": "detail",
+      "mode": "index",
+      "index": 5
+    },
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 1.57
+  },
+  {
+    "language": "it",
+    "utterance": "Vorrei guardare verso il tempio senza spostarmi.",
+    "tour_active": false,
+    "expected": "face",
+    "action": "face",
+    "avatar": {
+      "action": "face",
+      "destination": "temple"
+    },
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 1.72
+  },
+  {
+    "language": "en",
+    "utterance": "Why did people walk to the altar?",
+    "tour_active": false,
+    "expected": null,
+    "action": null,
+    "avatar": null,
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 1.75
+  },
+  {
+    "language": "it",
+    "utterance": "Non voglio correre avanti.",
+    "tour_active": false,
+    "expected": null,
+    "action": null,
+    "avatar": null,
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 1.42
+  },
+  {
+    "language": "en",
+    "utterance": "Run forward five metres.",
+    "tour_active": true,
+    "expected": null,
+    "action": null,
+    "avatar": null,
+    "legacy_command": null,
+    "pass": true,
+    "route_seconds": 3.04
+  }
+]

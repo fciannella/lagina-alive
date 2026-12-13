@@ -1,0 +1,46 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color-scheme: dark;
+    background: #131714;
+    color: #f4f1e8;
+}
+
+body { margin: 0; }
+[hidden], #remote-audio, #connection-status:empty, #voice-status:empty { display: none; }
+main, #stream { min-height: 100dvh; }
+#welcome { text-align: center; padding: 26vh 1rem 2rem; }
+h1 { font: 400 clamp(3rem, 10vw, 6rem) Georgia, serif; margin: 0 0 1.5rem; }
+button {
+    border: 1px solid #8a8e73;
+    border-radius: .35rem;
+    background: #eee8d7;
+    color: #242822;
+    padding: .65rem 1rem;
+    font: inherit;
+    cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }
+button:focus-visible { outline: 2px solid #a1c4a7; outline-offset: 3px; }
+#viewport { position: fixed; inset: 0; }
+#viewport[data-navigating] { --viewport-cursor: none; }
+/* The streaming SDK sets the video cursor inline as remote cursor messages arrive. */
+#viewport, #remote-video { cursor: var(--viewport-cursor, auto) !important; }
+video {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    object-fit: contain;
+    background: #080908;
+}
+#voice-controls {
+    position: fixed;
+    z-index: 2;
+    bottom: 1rem;
+    right: 1rem;
+    display: grid;
+    justify-items: end;
+    gap: .5rem;
+    font-size: .9rem;
+}
+#voice-status, #navigation-hint { background: #171a16; border-radius: .25rem; padding: .35rem .55rem; }

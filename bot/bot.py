@@ -5,9 +5,9 @@ bot over a WebSocket).
 
 The room, and a worker per character, share one runner and its bus:
 
-    room     transport → Deepgram Flux → Hearing → user aggregator → Router → CastBridge
+    room     transport → streaming STT → Hearing → user aggregator → Router → CastBridge
              → FloorGate → transport → FloorEar
-    maya, theo, juno   a CharacterWorker each: an LLM with their prompt → Cartesia in their voice
+    maya, theo, juno   a CharacterWorker each: an LLM with their prompt → TTS in their voice
 
 It's the kitchen table's conversation (one pipeline, a voice each, Jev reading every turn), in a
 house: the player walks from room to room, and only the characters close enough hear what they
@@ -106,7 +106,7 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments) -> Non
     user = LLMUserAggregator(
         LLMContext(),
         params=LLMUserAggregatorParams(
-            # Not for turns (Flux decides those): the director hears from it when the user's
+            # Not for turns (the STT service decides those): the director hears from it when the user's
             # voice starts and stops, so that no line starts over them.
             vad_analyzer=SileroVADAnalyzer(),
             user_turn_strategies=services.turn_strategies(),
@@ -116,7 +116,7 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments) -> Non
     pipeline = Pipeline(
         [
             transport.input(),
-            SpeechGate(),  # only the user's speech goes to Flux
+            SpeechGate(),  # only the user's speech goes to STT
             services.stt(settings, CAST),
             director.hearing(),
             user,

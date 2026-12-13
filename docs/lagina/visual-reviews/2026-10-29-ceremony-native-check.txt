@@ -1,0 +1,14 @@
+[2026.10.29-12.28.45:448][985]LogAutomationController: Display: Test Completed. Result={Success} Name={Runtime} Path={Lagina.Ceremony.Runtime}
+[2026.10.29-12.28.45:448][985]LogAutomationController: Procession fps 39.4; peak locomotion 105.0 cm/s
+[2026.10.29-12.28.45:448][985]LogAutomationController: Final procession phase: assembled
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_0: step 7/7 at X=1895.016 Y=-16.321 Z=90.154 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_1: step 7/7 at X=2038.442 Y=-126.490 Z=90.150 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_2: step 7/7 at X=2037.847 Y=89.270 Z=90.150 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_3: step 7/7 at X=2186.966 Y=-109.808 Z=90.324 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_4: step 7/7 at X=2187.274 Y=106.871 Z=90.150 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_5: step 7/7 at X=2332.514 Y=-106.714 Z=90.150 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_6: step 7/7 at X=2332.515 Y=109.806 Z=90.150 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_7: step 7/7 at X=2476.934 Y=-111.448 Z=90.150 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_8: step 7/7 at X=2477.600 Y=104.790 Z=90.150 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_9: step 7/7 at X=2622.354 Y=-108.643 Z=90.150 arrived 1
+[2026.10.29-12.28.45:448][985]LogAutomationController: Participant procession_10: step 7/7 at X=2621.224 Y=102.638 Z=90.150 arrived 1

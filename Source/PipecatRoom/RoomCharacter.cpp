@@ -838,7 +838,8 @@ void ARoomCharacter::UpdateMovement(float DeltaSeconds)
 
 void ARoomCharacter::UpdateFacing(float DeltaSeconds)
 {
-	if (bWalking)
+	// External nav controllers (the Lagina guide) also use CharacterMovement.
+	if (bWalking || GetVelocity().Size2D() > 20.0f)
 	{
 		return;
 	}
@@ -901,9 +902,11 @@ void ARoomCharacter::UpdateLook(float DeltaSeconds)
 		GlanceYaw = bAhead ? 0.0f : FMath::FRandRange(-45.0f, 45.0f);
 		GlancePitch = bAhead ? 0.0f : FMath::FRandRange(-15.0f, 8.0f);
 	}
-	float Yaw = bWalking ? 0.0f : GlanceYaw;
-	float Pitch = bWalking ? 0.0f : GlancePitch;
-	if (Target && Target != this && !bWalking)
+	// Tour navigation supplies movement directly, without the house intent flag.
+	const bool bMoving = bWalking || GetVelocity().Size2D() > 20.0f;
+	float Yaw = bMoving ? 0.0f : GlanceYaw;
+	float Pitch = bMoving ? 0.0f : GlancePitch;
+	if (Target && Target != this && !bMoving)
 	{
 		const FVector Eyes = GetHeadLocation();
 		const ARoomCharacter* Other = Cast<ARoomCharacter>(Target);
@@ -1013,6 +1016,7 @@ void ARoomCharacter::UpdatePose(float DeltaSeconds)
 	In.Dance = DanceAmount * (1.0f - 0.5f * Talk);
 	HoldAmount = FMath::FInterpTo(HoldAmount, Held ? 1.0f : 0.0f, DeltaSeconds, 4.0f);
 	In.Hold = HoldAmount;
+	In.CeremonialCarry = bCeremonialCarry ? 1.f : 0.f;
 
 	// Walking or running, forwards mostly, as fast as they're going.
 	FVector Position = FVector::ZeroVector;

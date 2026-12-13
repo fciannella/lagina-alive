@@ -1,0 +1,160 @@
+{
+  "panels": [
+    {
+      "asset": "SM_Frieze_East_01",
+      "side": "east",
+      "width_m": 1.81746,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_East_02",
+      "side": "east",
+      "width_m": 1.63319,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_East_03",
+      "side": "east",
+      "width_m": 2.8913,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_01",
+      "side": "north",
+      "width_m": 2.15771,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_02",
+      "side": "north",
+      "width_m": 1.25545,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_03",
+      "side": "north",
+      "width_m": 2.61675,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_04",
+      "side": "north",
+      "width_m": 1.25685,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_05",
+      "side": "north",
+      "width_m": 1.28723,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_06",
+      "side": "north",
+      "width_m": 1.3608,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_07",
+      "side": "north",
+      "width_m": 2.31015,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_08",
+      "side": "north",
+      "width_m": 1.41865,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_09",
+      "side": "north",
+      "width_m": 1.64351,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_North_10",
+      "side": "north",
+      "width_m": 1.71199,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_West_01",
+      "side": "west",
+      "width_m": 1.19345,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_West_02",
+      "side": "west",
+      "width_m": 1.33785,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_West_03",
+      "side": "west",
+      "width_m": 1.161,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_West_04",
+      "side": "west",
+      "width_m": 1.34759,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_West_05",
+      "side": "west",
+      "width_m": 1.63374,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_South_01",
+      "side": "south",
+      "width_m": 2.53461,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_South_02",
+      "side": "south",
+      "width_m": 2.30752,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_South_03",
+      "side": "south",
+      "width_m": 2.29291,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_South_04",
+      "side": "south",
+      "width_m": 2.50435,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_South_05",
+      "side": "south",
+      "width_m": 1.43484,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_South_06",
+      "side": "south",
+      "width_m": 1.38813,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_Altar_01",
+      "side": "altar",
+      "width_m": 2.3922,
+      "height_m": 1.0
+    },
+    {
+      "asset": "SM_Frieze_Altar_02",
+      "side": "altar",
+      "width_m": 1.62482,
+      "height_m": 1.0
+    }
+  ]
+}

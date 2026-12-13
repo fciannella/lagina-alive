@@ -1,0 +1,32 @@
+Lagina free-exploration voice controls — 29 October 2026
+Environment: native Apple Silicon, Unreal 5.8.4, Pipecat 1.12.0.
+
+Build: PipecatRoomEditor Mac Development succeeded.
+Python: 178 avatar/tour/language/streaming/exploration tests passed; 23 encounter tests passed.
+Ruff and Pyright: new avatar-controls module passes; new tests pass Ruff.
+Provider: 9 live OpenRouter strict-schema routing cases passed (English, Italian, French, German, Spanish).
+Live routing metadata latency: 1.42–3.04 seconds, excluding recognition; exact commands bypass this request.
+
+Unreal functional checks passed:
+- AvatarNavigation: real websocket-dispatch path, running/diagonal motion, pace changes, turns and gaze, jump, cameras, map, detail, pointer, destination arrival, disconnect and tour boundary.
+- Requested 3-metre run travelled 311.8 cm before stopping; normal speed restored.
+- Run-to-altar route completed; speed restored on arrival.
+- Arrow-key takeover from voice running restored normal walking speed.
+- CameraAndMovement: existing perspective/navigation/collision behavior.
+- MouseRelease: Esc/click behavior preserved.
+- ManualTakeover: all eight W/A/S/D and arrow movement keys.
+- MotionContinuity: Thaleia pelvis max offset 3.38 cm, max frame step 2.38 cm; face/head separation 0 cm.
+- Shared Python/native validation fixture passed after rejecting JSON booleans as numeric fields.
+
+Initial verification caught two validation issues and these were corrected:
+- Unreal JSON number conversion accepted booleans; now checks the actual JSON type first.
+- macOS locale-dependent character normalization erased non-Latin words; now uses ICU word matching and Unicode case conversion.
+
+Limits: one command per request; continuous movement needs Stop or keyboard takeover; requested distances approximate at frame resolution.
+No user microphone speech or acoustic echo test was synthesized; live provider checks used text.
+In-world controls only; OS shortcuts are not routed. Free movement requires ending, not merely pausing, the tour.
+
+Logs: /tmp/lagina-voice-controls-tests.log (functional tests); /tmp/lagina-voice-validation-tests.log (validator rerun); /tmp/lagina-voice-controls-live.log (final Unicode parser check and normal demo).
+
+Final live launch: Unicode VoiceParsing passed, including capitalized Cyrillic, Hindi, Arabic, Korean, Japanese and Chinese stop commands. All seven relevant native test groups now pass across the functional run and targeted reruns.
+Voice server connected to AssemblyAI and Unreal on localhost:7861; Apple voice-processing echo cancellation enabled. Navigation validation: 9/9 destinations reachable. Live go_to and pace avatar-command dispatches observed after launch.

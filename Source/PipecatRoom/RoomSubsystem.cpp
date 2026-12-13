@@ -7,6 +7,7 @@
 #include "RoomSubsystem.h"
 
 #include "RoomHouse.h"
+#include "LaginaSanctuary.h"
 #include "RoomStage.h"
 
 #include "Camera/CameraComponent.h"
@@ -127,7 +128,14 @@ void URoomSubsystem::OnWorldBeginPlay(UWorld& World)
 			Settings->SetFrameRateLimit(bGenerating ? 2.0f * FrameRateLimit : FrameRateLimit);
 			Settings->SetVSyncEnabled(!bGenerating || bFrameGenerationVSync);
 		}
-		Settings->EnableHDRDisplayOutput(bHDR, HDRNits);
+		// Lagina is tuned for SDR on this Mac.
+		const bool bLagina = FParse::Param(FCommandLine::Get(), TEXT("Lagina"));
+        Settings->EnableHDRDisplayOutput(bHDR && !bLagina, HDRNits);
+        if (bLagina)
+        {
+            if (auto* HDR = IConsoleManager::Get().FindConsoleVariable(TEXT("r.HDR.EnableHDROutput")))
+                HDR->Set(0, ECVF_SetByCode);
+        }
 		Settings->ApplyNonResolutionSettings();
 
 		// In HDR, the engine blends the UI so that the frame's alpha doesn't
@@ -147,6 +155,12 @@ void URoomSubsystem::OnWorldBeginPlay(UWorld& World)
 		GEngine->Exec(&World, TEXT("DisableAllScreenMessages"));
 	}
 
+	if (FParse::Param(FCommandLine::Get(), TEXT("Lagina")))
+	{
+		Sanctuary = World.SpawnActor<ALaginaSanctuary>();
+		PlacePlayer();
+		return;
+	}
 	House = World.SpawnActor<ARoomHouse>();
 	PlacePlayer();
 	StartStage();
@@ -160,9 +174,10 @@ void URoomSubsystem::PlacePlayer()
 {
 	UWorld* World = GetWorld();
 	ACharacter* Player = Cast<ACharacter>(UGameplayStatics::GetPlayerPawn(World, 0));
-	if (!Player)
+	if (!Player || (Sanctuary.IsValid() && !Sanctuary->HasActorBegunPlay()))
 	{
-		// Not there yet: again in a moment.
+		// The sanctuary reads its spawn level in BeginPlay. Do not place the
+		// visitor at constructor defaults before its raised terrain exists.
 		if (++PlaceTries < 100)
 		{
 			World->GetTimerManager().SetTimer(PlaceTimer, FTimerDelegate::CreateUObject(this, &URoomSubsystem::PlacePlayer), 0.05f, false);
@@ -177,6 +192,15 @@ void URoomSubsystem::PlacePlayer()
 		if (AController* Controller = Player->GetController())
 		{
 			Controller->SetControlRotation(FRotator(-8.0f, Start.Yaw, 0.0f));
+		}
+	}
+	if (Sanctuary.IsValid())
+	{
+		Player->SetActorLocationAndRotation(Sanctuary->PlayerStart, FRotator(0, Sanctuary->StartYaw, 0), false, nullptr, ETeleportType::TeleportPhysics);
+		if (APlayerController* PC = Cast<APlayerController>(Player->GetController()))
+		{
+			PC->SetControlRotation(FRotator(-8, Sanctuary->StartYaw, 0));
+			PC->ClientSetHUD(ALaginaHUD::StaticClass());
 		}
 	}
 	// The camera close over their shoulder, easing after them, indoors.
@@ -197,6 +221,7 @@ void URoomSubsystem::PlacePlayer()
 	{
 		Movement->MaxWalkSpeed = 380.0f;
 	}
+	if (Sanctuary.IsValid()) Sanctuary->InitializePlayer(Player);
 }
 
 void URoomSubsystem::StartStage()
@@ -304,7 +329,7 @@ void URoomSubsystem::PlayLogo(UWorld& World)
 
 	LogoTexture = NewObject<UMediaTexture>(this);
 	LogoTexture->ClearColor = LogoBackground;
-	LogoTexture->SetDefaultMediaPlayer(LogoPlayer);
+	LogoTexture->SetMediaPlayer(LogoPlayer);
 	LogoTexture->UpdateResource();
 
 	LogoBrush.SetResourceObject(LogoTexture);

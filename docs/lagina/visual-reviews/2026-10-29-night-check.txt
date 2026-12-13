@@ -1,0 +1,17 @@
+Night lighting review — native Apple Silicon, Unreal 5.8.4
+
+Build: succeeded.
+Python: 232 tests passed, two existing deprecation warnings.
+Ruff and Pyright: passed for movement/command modules.
+Live OpenRouter checks: 11/11 multilingual free-exploration cases, 6/6 active-tour routing cases.
+Native: Lagina.Controls.AvatarValidation and Lagina.Lighting.Night passed.
+Verified: day/night/toggle, light visibility, invalid modes rejected, walking-plan ownership retained, pending tour stop retained, authoritative illumination state, both procedural materials present.
+Navigation: 9/9 destinations reachable.
+Visual check: temple with moon/stars, torchlit entrance, restored daylight; final captures beside this file.
+Night temple view: 59.1 fps average, 296 sampled frames, 1280 x 800. This is one camera view, not a whole-scene performance guarantee.
+
+Art: original procedural sky/flame materials and 27 bronze tripod torch fixtures. Locations are interpretive, not authenticated finds.
+Reproduce visuals: run-lagina.sh -LaginaNight -LaginaNoVoice -unattended -nosound -ExecCmds="Automation RunTests Lagina.Lighting.Night+Lagina.Controls.AvatarValidation" -TestExit="Automation Test Queue Empty"
+Controls: L toggles; voice “Make it night” / “Bring back daylight”; startup -LaginaNight.
+
+Live launch verified: Unreal PID 57486, voice server Python PID 57448; connected on localhost:7861. Night active with 27 torches, Apple voice-processing microphone enabled, 9/9 destinations reachable.

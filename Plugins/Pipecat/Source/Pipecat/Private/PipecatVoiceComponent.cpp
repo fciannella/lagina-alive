@@ -75,6 +75,7 @@ float Loudness(const int16* Frames, int32 NumFrames, int32 Channels, int32 Chann
 class FPipecatSession : public pipecat::PipecatClientCallbacks
 {
 public:
+	void SetPlaybackEnabled(bool Enabled) { PlaybackEnabled=Enabled; }
 	FPipecatSession(
 		UPipecatVoiceComponent* InOwner,
 		const TArray<USoundWaveProcedural*>& InWaves,
@@ -481,6 +482,11 @@ private:
 				std::this_thread::sleep_for(std::chrono::milliseconds(10));
 				continue;
 			}
+			if (!PlaybackEnabled.load())
+			{
+				for (std::atomic<float>& Level : Levels) Level=0.0f;
+				continue;
+			}
 			for (int32 c = 0; c < Channels; ++c)
 			{
 				Levels[c] = Loudness(Frames.data(), Read, Channels, c);
@@ -511,6 +517,7 @@ private:
 
 	std::atomic<bool> Running {false};
 	std::atomic<bool> Ready {false};
+	std::atomic<bool> PlaybackEnabled {true};
 	// The gated microphone: whether it's open (set on the game thread), and,
 	// on the capture thread, the delay, and how open it is.
 	std::atomic<bool> MicrophoneOpen {false};
@@ -531,6 +538,14 @@ private:
 UPipecatVoiceComponent::UPipecatVoiceComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
+}
+
+void UPipecatVoiceComponent::SetPlaybackEnabled(bool bEnabled)
+{
+	if (Session) Session->SetPlaybackEnabled(false);
+	for (USoundWaveProcedural* Wave : VoiceWaves) if (Wave) Wave->ResetAudio();
+	for (UAudioComponent* Audio : VoiceAudio) if (Audio) Audio->SetVolumeMultiplier(bEnabled?FMath::Max(VoiceVolume,0.0001f):0.f);
+	if (Session) Session->SetPlaybackEnabled(bEnabled);
 }
 
 void UPipecatVoiceComponent::BeginPlay()

@@ -1,0 +1,644 @@
+[
+  {
+    "utterance": "Walk straight",
+    "passed": true,
+    "seconds": 2.167,
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "gait": "walk"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "move",
+          "direction": "forward",
+          "gait": "walk",
+          "distance_m": 0
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Walk straight for a bit.",
+    "passed": true,
+    "seconds": 2.272,
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "distance_m": 2
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "move",
+          "direction": "forward",
+          "gait": "walk",
+          "distance_m": 2
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Okay, can you walk— can you keep walking forward?",
+    "passed": true,
+    "seconds": 2.339,
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "move",
+          "direction": "forward",
+          "gait": "walk",
+          "distance_m": 0
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Can you, can you walk a little bit out of this room?",
+    "passed": true,
+    "seconds": 1.146,
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "exit_area",
+          "scope": "room",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Get out of this room.",
+    "passed": true,
+    "seconds": 1.165,
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "exit_area",
+          "scope": "room",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Keep walking. Get out of this room.",
+    "passed": true,
+    "seconds": 1.317,
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "exit_area",
+          "scope": "room",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Run faster",
+    "passed": true,
+    "seconds": 1.652,
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "gait": "run"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "move",
+          "direction": "forward",
+          "gait": "run",
+          "distance_m": 0
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Can you run, make it faster?",
+    "passed": true,
+    "seconds": 1.564,
+    "expected": [
+      {
+        "action": "pace",
+        "gait": "run"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "pace",
+          "gait": "run"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Keep walking",
+    "passed": true,
+    "seconds": 1.322,
+    "expected": [
+      {
+        "action": "pace",
+        "gait": "walk"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "pace",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Go inside the temple, but faster.",
+    "passed": true,
+    "seconds": 2.008,
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "cella",
+        "gait": "run"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "go_to",
+          "destination": "cella",
+          "gait": "run"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Run to the altar very fast.",
+    "passed": true,
+    "seconds": 1.869,
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar",
+        "gait": "run"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "go_to",
+          "destination": "altar",
+          "gait": "run"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Step up to the altar",
+    "passed": true,
+    "seconds": 1.746,
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "go_to",
+          "destination": "altar",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Step up, go up the altar.",
+    "passed": true,
+    "seconds": 1.074,
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_platform"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "go_to",
+          "destination": "altar_platform",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "The staircase of the altar, I mean.",
+    "passed": true,
+    "seconds": 1.227,
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_steps"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "go_to",
+          "destination": "altar_steps",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Go outside, then turn left",
+    "passed": true,
+    "seconds": 1.304,
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "building"
+      },
+      {
+        "action": "turn",
+        "yaw": -90
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "exit_area",
+          "scope": "building",
+          "gait": "walk"
+        },
+        {
+          "action": "turn",
+          "yaw": -90,
+          "pitch": 0
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Turn left thirty degrees and walk forward two metres",
+    "passed": true,
+    "seconds": 1.348,
+    "expected": [
+      {
+        "action": "turn",
+        "yaw": -30
+      },
+      {
+        "action": "move",
+        "direction": "forward",
+        "distance_m": 2
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "turn",
+          "yaw": -30,
+          "pitch": 0
+        },
+        {
+          "action": "move",
+          "direction": "forward",
+          "gait": "walk",
+          "distance_m": 2
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Can you jump on the altar?",
+    "passed": true,
+    "seconds": 1.5,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "clarify",
+      "actions": [],
+      "speech": "Do you mean you want to climb the altar stairs to the platform?"
+    }
+  },
+  {
+    "utterance": "Walk out of this room",
+    "passed": true,
+    "seconds": 1.299,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "clarify",
+      "actions": [],
+      "speech": "Which building or direction would you like to go to?"
+    }
+  },
+  {
+    "utterance": "Why did people walk to the altar?",
+    "passed": true,
+    "seconds": 1.652,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "He said \"run forward\". What does that mean?",
+    "passed": true,
+    "seconds": 1.339,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Don't walk to the altar",
+    "passed": true,
+    "seconds": 1.297,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Could you start the guided tour?",
+    "passed": true,
+    "seconds": 1.336,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Vorrei uscire da questa stanza",
+    "passed": true,
+    "seconds": 1.269,
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      }
+    ],
+    "decision": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "exit_area",
+          "scope": "room",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Vai avanti ancora un pochino",
+    "passed": true,
+    "seconds": 1.317,
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "distance_m": 2
+      }
+    ],
+    "decision": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "move",
+          "direction": "forward",
+          "gait": "walk",
+          "distance_m": 2
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Corri fino alla cima delle scale dell’altare",
+    "passed": true,
+    "seconds": 1.536,
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_platform",
+        "gait": "run"
+      }
+    ],
+    "decision": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "go_to",
+          "destination": "altar_platform",
+          "gait": "run"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "La scala, intendevo quella",
+    "passed": true,
+    "seconds": 1.348,
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_steps"
+      }
+    ],
+    "decision": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "go_to",
+          "destination": "altar_steps",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Sors de cette pièce puis tourne à droite",
+    "passed": true,
+    "seconds": 1.529,
+    "expected": [
+      {
+        "action": "exit_area",
+        "scope": "room"
+      },
+      {
+        "action": "turn",
+        "yaw": 90
+      }
+    ],
+    "decision": {
+      "language": "fr",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "exit_area",
+          "scope": "room",
+          "gait": "walk"
+        },
+        {
+          "action": "turn",
+          "yaw": 90,
+          "pitch": 0
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Camina hasta la parte superior de las escaleras del altar",
+    "passed": true,
+    "seconds": 1.986,
+    "expected": [
+      {
+        "action": "go_to",
+        "destination": "altar_platform"
+      }
+    ],
+    "decision": {
+      "language": "es",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "go_to",
+          "destination": "altar_platform",
+          "gait": "walk"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Geh geradeaus ein kleines Stück",
+    "passed": true,
+    "seconds": 1.53,
+    "expected": [
+      {
+        "action": "move",
+        "direction": "forward",
+        "distance_m": 2
+      }
+    ],
+    "decision": {
+      "language": "de",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "move",
+          "direction": "forward",
+          "gait": "walk",
+          "distance_m": 2
+        }
+      ],
+      "speech": ""
+    }
+  }
+]

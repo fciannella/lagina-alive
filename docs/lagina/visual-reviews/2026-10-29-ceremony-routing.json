@@ -1,0 +1,164 @@
+[
+  {
+    "text": "Start the torchlit procession.",
+    "ok": true,
+    "result": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "procession",
+          "mode": "start"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Avvia la processione della chiave di notte.",
+    "ok": true,
+    "result": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "procession",
+          "mode": "start"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Mets la procession en pause.",
+    "ok": true,
+    "result": {
+      "language": "fr",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "procession",
+          "mode": "pause"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Resume the procession.",
+    "ok": true,
+    "result": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "procession",
+          "mode": "resume"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Metti due melagrane qui davanti a me.",
+    "ok": true,
+    "result": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "place_pomegranate",
+          "mode": "here",
+          "count": 2
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Leave three pomegranates on the altar.",
+    "ok": true,
+    "result": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "place_pomegranate",
+          "mode": "altar",
+          "count": 3
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Pon una granada allí donde estoy mirando.",
+    "ok": true,
+    "result": {
+      "language": "es",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "place_pomegranate",
+          "mode": "there",
+          "count": 1
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Annulla l’ultima posa delle melagrane.",
+    "ok": true,
+    "result": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "undo_placement"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Non avviare la processione.",
+    "ok": true,
+    "result": {
+      "language": "it",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Did everyone in the procession carry torches?",
+    "ok": true,
+    "result": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "text": "What did pomegranates mean to Hecate?",
+    "ok": true,
+    "result": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "text": "Put a horse on the altar.",
+    "ok": true,
+    "result": {
+      "language": "en",
+      "kind": "clarify",
+      "actions": [],
+      "speech": "I can place whole pomegranates. Did you mean to place pomegranates on the altar?"
+    }
+  }
+]

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -15,6 +15,15 @@ HERE = Path(__file__).resolve().parent
 # --- Models -----------------------------------------------------------------------------------
 
 JEV_MODEL = "jev-1.13.0"  # the floors below were tried on this version
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_MODEL = "openai/gpt-6-luna"
+OPENROUTER_TTS_MODEL = "x-ai/grok-voice-tts-1.0"
+ASSEMBLYAI_MODEL = "universal-3-6-pro"
+OPENROUTER_VOICES = {
+    "maya": "ara",
+    "theo": "rex",
+    "juno": "eve",
+}
 DEEPGRAM_MODEL = "flux-general-en"  # Flux: transcription with its own end-of-turn detection
 # Words Flux listens out for (keyterm prompting), besides the characters' names: the house's
 # rooms and things, as the user says them ("flower", not "flour"), and the gallery's sculptures
@@ -221,44 +230,110 @@ def require(name: str) -> str:
     return value
 
 
+def env_value(name: str, default: str = "") -> str:
+    return (os.getenv(name) or "").strip() or default
+
+
+def provider(name: str, default: str, choices: tuple[str, ...]) -> str:
+    value = env_value(name, default).lower()
+    if value not in choices:
+        raise RuntimeError(f"{name} in bot/.env must be one of: {', '.join(choices)}")
+    return value
+
+
 @dataclass(frozen=True)
 class Settings:
-    """The services' keys. The characters speak with PhoneLLM where PHONELLM_API_KEY,
-    PHONELLM_BASE_URL and LLM_MODEL are set, as the kitchen table does, and with OpenAI
-    otherwise (OPENAI_API_KEY, and OPENAI_MODEL to choose the model)."""
+    """Providers selected independently; require keys only for the selected services.
 
-    llm_api_key: str
+    Existing OpenAI/PhoneLLM + Deepgram + Cartesia env files remain valid.
+    Explicit *_PROVIDER settings override inference from available keys.
+    """
+
+    llm_api_key: str = field(repr=False)
     llm_base_url: str | None
     llm_model: str
     phonellm: bool
-    jev_api_key: str
+    jev_api_key: str = field(repr=False)
     jev_model: str
-    cartesia_api_key: str
-    deepgram_api_key: str
+    cartesia_api_key: str = field(repr=False)
+    deepgram_api_key: str = field(repr=False)
     llm_repetition_penalty: float = LLM_REPETITION_PENALTY
+    llm_provider: str = "openai"
+    stt_provider: str = "deepgram"
+    assemblyai_api_key: str = field(default="", repr=False)
+    assemblyai_model: str = ASSEMBLYAI_MODEL
+    tts_provider: str = "cartesia"
+    tts_api_key: str = field(default="", repr=False)
+    tts_model: str = OPENROUTER_TTS_MODEL
+    tts_voices: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def from_env(cls) -> Settings:
-        phonellm = all(os.getenv(k) for k in ("PHONELLM_API_KEY", "PHONELLM_BASE_URL", "LLM_MODEL"))
-        if phonellm:
+        phone_ready = all(
+            env_value(k) for k in ("PHONELLM_API_KEY", "PHONELLM_BASE_URL", "LLM_MODEL")
+        )
+        llm_default = (
+            "phonellm"
+            if phone_ready
+            else ("openrouter" if env_value("OPENROUTER_API_KEY") else "openai")
+        )
+        llm_provider = provider("LLM_PROVIDER", llm_default, ("openrouter", "openai", "phonellm"))
+        stt_provider = provider(
+            "STT_PROVIDER",
+            "assemblyai" if env_value("ASSEMBLYAI_API_KEY") else "deepgram",
+            ("assemblyai", "deepgram"),
+        )
+        tts_provider = provider(
+            "TTS_PROVIDER",
+            "openrouter" if env_value("OPENROUTER_API_KEY") else "cartesia",
+            ("openrouter", "cartesia"),
+        )
+        if llm_provider == "phonellm":
             key, url, model = (
                 require("PHONELLM_API_KEY"),
                 require("PHONELLM_BASE_URL"),
                 require("LLM_MODEL"),
             )
+        elif llm_provider == "openrouter":
+            key, url, model = (
+                require("OPENROUTER_API_KEY"),
+                OPENROUTER_BASE_URL,
+                env_value("OPENROUTER_MODEL", OPENROUTER_MODEL),
+            )
         else:
-            key, url = require("OPENAI_API_KEY"), None
-            model = (os.getenv("OPENAI_MODEL") or OPENAI_MODEL).strip()
+            key, url, model = (
+                require("OPENAI_API_KEY"),
+                None,
+                env_value("OPENAI_MODEL", OPENAI_MODEL),
+            )
+        voices = {}
+        if tts_provider == "openrouter":
+            for character in load_cast():
+                name = f"TTS_VOICE_{character.id.upper()}"
+                voice = env_value(name, OPENROUTER_VOICES.get(character.id, ""))
+                if not voice:
+                    raise RuntimeError(f"set {name} in bot/.env for this character")
+                voices[character.id] = voice
         return cls(
             llm_api_key=key,
             llm_base_url=url,
             llm_model=model,
-            phonellm=phonellm,
+            phonellm=llm_provider == "phonellm",
+            llm_provider=llm_provider,
             jev_api_key=require("JEV_API_KEY"),
-            jev_model=(os.getenv("JEV_MODEL") or JEV_MODEL).strip(),
-            cartesia_api_key=require("CARTESIA_API_KEY"),
-            deepgram_api_key=require("DEEPGRAM_API_KEY"),
+            jev_model=env_value("JEV_MODEL", JEV_MODEL),
+            cartesia_api_key=require("CARTESIA_API_KEY") if tts_provider == "cartesia" else "",
+            deepgram_api_key=require("DEEPGRAM_API_KEY") if stt_provider == "deepgram" else "",
+            stt_provider=stt_provider,
+            assemblyai_api_key=require("ASSEMBLYAI_API_KEY")
+            if stt_provider == "assemblyai"
+            else "",
+            assemblyai_model=env_value("ASSEMBLYAI_MODEL", ASSEMBLYAI_MODEL),
+            tts_provider=tts_provider,
+            tts_api_key=require("OPENROUTER_API_KEY") if tts_provider == "openrouter" else "",
+            tts_model=env_value("OPENROUTER_TTS_MODEL", OPENROUTER_TTS_MODEL),
+            tts_voices=voices,
             llm_repetition_penalty=float(
-                os.getenv("LLM_REPETITION_PENALTY") or LLM_REPETITION_PENALTY
+                env_value("LLM_REPETITION_PENALTY", str(LLM_REPETITION_PENALTY))
             ),
         )

@@ -4,6 +4,8 @@ messages are handed to the service as if they'd come over its socket."""
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 from pipecat.frames.frames import (
     BotStartedSpeakingFrame,
@@ -19,6 +21,7 @@ from pipecat.processors.aggregators.llm_response_universal import (
     LLMUserAggregatorParams,
 )
 from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
+from pipecat.services.assemblyai.models import SpeechStartedMessage, TurnMessage
 from pipecat.tests.utils import SleepFrame, run_test
 
 import services
@@ -41,6 +44,7 @@ SETTINGS = Settings(
 async def flux(*events: tuple[str, str]) -> list[Frame]:
     """What our Flux service sends on down the pipeline for these Flux events."""
     stt = services.stt(SETTINGS, CAST)
+    assert isinstance(stt, services.FluxSTTService)
     sent: list[Frame] = []
 
     async def capture(self, frame: Frame, direction: FrameDirection = FrameDirection.DOWNSTREAM):
@@ -112,4 +116,65 @@ async def test_a_laugh_while_the_table_talks_doesnt_take_the_floor() -> None:
 
 async def test_a_couple_of_words_while_the_table_talks_do() -> None:
     sent = await flux(*said("Hang", "Hang on", "Hang on."))
+    assert await turns(BotStartedSpeakingFrame(), *sent) == ["Hang on."]
+
+
+async def assembly(*texts: str) -> list[Frame]:
+    stt = services.stt(
+        replace(SETTINGS, stt_provider="assemblyai", assemblyai_api_key="test-key"), CAST
+    )
+    assert isinstance(stt, services.RoomAssemblyAISTTService)
+    sent: list[Frame] = []
+
+    async def capture(self, frame: Frame, direction: FrameDirection = FrameDirection.DOWNSTREAM):
+        if direction == FrameDirection.DOWNSTREAM:
+            sent.append(frame)
+
+    async def nothing(*args, **kwargs):
+        pass
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(FrameProcessor, "push_frame", capture)
+        patch.setattr(stt, "stop_ttfb_metrics", nothing)
+        patch.setattr(stt, "emit_stt_usage_metrics", nothing)
+        await stt._handle_speech_started(SpeechStartedMessage(timestamp=0))
+        for index, text in enumerate(texts):
+            await stt._handle_transcription(
+                TurnMessage(
+                    turn_order=0,
+                    turn_is_formatted=False,
+                    end_of_turn=index == len(texts) - 1,
+                    transcript=text,
+                    end_of_turn_confidence=1.0,
+                    words=[],
+                )
+            )
+    return sent
+
+
+async def test_assemblyai_partials_precede_final_words_and_turn_end():
+    sent = await assembly("Maya", "Maya, hello.")
+    transcripts = [
+        frame
+        for frame in sent
+        if isinstance(frame, (InterimTranscriptionFrame, TranscriptionFrame))
+    ]
+    assert [frame.text for frame in transcripts] == ["Maya", "Maya, hello."]
+    assert isinstance(transcripts[0], InterimTranscriptionFrame)
+    assert isinstance(transcripts[1], TranscriptionFrame)
+    assert isinstance(sent[-1], ProposedUserStoppedSpeakingFrame)
+    assert [frame.interruptible for frame in sent[-2:]] == [False, False]
+    assert await turns(*sent) == ["Maya, hello."]
+
+
+@pytest.mark.parametrize("partial,final", [("Yes", "Yes."), (None, "Yes.")])
+async def test_assemblyai_short_turn_survives_its_own_interruption(partial, final):
+    sent = await assembly(*([partial, final] if partial else [final]))
+    assert await turns(*sent) == [final]
+
+
+async def test_assemblyai_laugh_does_not_interrupt_but_two_words_do():
+    sent = await assembly("Haha", "Haha.")
+    assert await turns(BotStartedSpeakingFrame(), *sent) == []
+    sent = await assembly("Hang", "Hang on", "Hang on.")
     assert await turns(BotStartedSpeakingFrame(), *sent) == ["Hang on."]

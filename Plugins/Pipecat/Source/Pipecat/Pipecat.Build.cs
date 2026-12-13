@@ -63,13 +63,18 @@ public class Pipecat : ModuleRules
 			PublicDefinitions.Add("PIPECAT_WITH_DAILY=0");
 		}
 
-		// The microphone: SDL captures it on Linux (PipecatMicrophoneSDL.cpp),
-		// since Unreal's audio capture has no Linux backend, and Unreal's audio
-		// capture elsewhere (PipecatMicrophoneAudioCapture.cpp), with its
-		// resampler converting it to the sample rate the bot is sent.
+		// Mac uses Apple's voice-processing input so speaker playback is removed
+		// before speech detection and transport. Linux uses SDL; other platforms
+		// use Unreal's audio capture.
 		if (Target.Platform == UnrealTargetPlatform.Linux)
 		{
 			AddEngineThirdPartyPrivateStaticDependencies(Target, "SDL3");
+		}
+		else if (Target.Platform == UnrealTargetPlatform.Mac)
+		{
+			PublicFrameworks.Add("CoreAudio");
+			PrivateDependencyModuleNames.Add("Projects");
+			RuntimeDependencies.Add(Path.Combine(PluginDirectory, "Binaries/Mac/PipecatMicrophone"), StagedFileType.NonUFS);
 		}
 		else
 		{

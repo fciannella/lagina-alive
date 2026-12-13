@@ -57,6 +57,7 @@ struct FRoomPoseInput
 	double Beat = 0.0;
 	// How much they're holding something in their right hand, from 0 to 1.
 	float Hold = 0.0f;
+	float CeremonialCarry = 0.0f;
 };
 
 // A procedural rig for the mannequin: it poses its spine, head, shoulders,

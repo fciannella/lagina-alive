@@ -6,6 +6,7 @@
 
 #include "Features/IModularFeatures.h"
 #include "IInputDeviceModule.h"
+#include "LaginaCloudStream.h"
 #include "Modules/ModuleManager.h"
 #include "PipecatDualSense.h"
 
@@ -14,6 +15,14 @@
 class FPipecatRoomModule : public IInputDeviceModule
 {
 public:
+	virtual void StartupModule() override
+	{
+		IInputDeviceModule::StartupModule();
+#if PLATFORM_LINUX
+		StartLaginaCloudStream();
+#endif
+	}
+
 	virtual TSharedPtr<IInputDevice> CreateInputDevice(const TSharedRef<FGenericApplicationMessageHandler>& InMessageHandler) override
 	{
 #if PLATFORM_WINDOWS
@@ -27,6 +36,9 @@ public:
 
 	virtual void ShutdownModule() override
 	{
+#if PLATFORM_LINUX
+		StopLaginaCloudStream();
+#endif
 		IModularFeatures::Get().UnregisterModularFeature(GetModularFeatureName(), this);
 #if PLATFORM_WINDOWS
 		// The application keeps the device after the module's gone, so its

@@ -1,0 +1,214 @@
+[
+  {
+    "utterance": "Make it night with moonlight and torches",
+    "passed": true,
+    "seconds": 1.872,
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "lighting",
+          "mode": "night"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Can I see the sanctuary by moonlight?",
+    "passed": true,
+    "seconds": 1.635,
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "lighting",
+          "mode": "night"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Bring back daylight",
+    "passed": true,
+    "seconds": 2.148,
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "day"
+      }
+    ],
+    "decision": {
+      "language": "en",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "lighting",
+          "mode": "day"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Accendi le torce e fammi vedere il tempio di notte",
+    "passed": true,
+    "seconds": 1.28,
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ],
+    "decision": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "lighting",
+          "mode": "night"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Torniamo alla luce del giorno",
+    "passed": true,
+    "seconds": 1.464,
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "day"
+      }
+    ],
+    "decision": {
+      "language": "it",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "lighting",
+          "mode": "day"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Montre-moi le temple au clair de lune",
+    "passed": true,
+    "seconds": 1.425,
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ],
+    "decision": {
+      "language": "fr",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "lighting",
+          "mode": "night"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Quiero ver el templo de noche",
+    "passed": true,
+    "seconds": 1.188,
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ],
+    "decision": {
+      "language": "es",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "lighting",
+          "mode": "night"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Zeig mir den Tempel bei Nacht",
+    "passed": true,
+    "seconds": 1.261,
+    "expected": [
+      {
+        "action": "lighting",
+        "mode": "night"
+      }
+    ],
+    "decision": {
+      "language": "de",
+      "kind": "actions",
+      "actions": [
+        {
+          "action": "lighting",
+          "mode": "night"
+        }
+      ],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Did people worship Hecate at night?",
+    "passed": true,
+    "seconds": 1.58,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "Do not make it night",
+    "passed": true,
+    "seconds": 1.141,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  },
+  {
+    "utterance": "What would the sanctuary have looked like by torchlight?",
+    "passed": true,
+    "seconds": 1.165,
+    "expected": [],
+    "decision": {
+      "language": "en",
+      "kind": "handoff",
+      "actions": [],
+      "speech": ""
+    }
+  }
+]

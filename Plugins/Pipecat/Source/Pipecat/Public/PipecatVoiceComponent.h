@@ -145,6 +145,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Pipecat")
 	void SendClientMessage(const FString& Type, const FString& DataJson);
 
+	/** Mute and discard buffered speech during a conversation handoff. Mic stays live. */
+	void SetPlaybackEnabled(bool bEnabled);
+
 	/** Whether the bot is connected and ready. */
 	UFUNCTION(BlueprintPure, Category = "Pipecat")
 	bool IsReady() const;

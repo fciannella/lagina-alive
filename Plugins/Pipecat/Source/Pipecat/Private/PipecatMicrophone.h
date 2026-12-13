@@ -13,7 +13,8 @@
 
 // Captures the default microphone as 16-bit mono PCM, from when it starts until
 // it's destroyed. Each platform has its own: SDL's on Linux, where Unreal's
-// audio capture has no backend, and Unreal's audio capture elsewhere.
+// audio capture has no backend, Apple's voice processing on Mac, and Unreal's
+// audio capture elsewhere.
 class IPipecatMicrophoneCapture
 {
 public:

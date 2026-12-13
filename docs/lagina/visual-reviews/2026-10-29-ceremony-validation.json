@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-29",
+  "build": "Native Mac Unreal 5.8.4, Metal",
+  "voice_tests": {
+    "targeted_pytest": 226,
+    "live_multilingual_free_exploration": 12,
+    "live_active_tour": 5
+  },
+  "native_tests": [
+    "Lagina.Ceremony.Runtime",
+    "Lagina.Controls.AvatarValidation",
+    "Lagina.Lighting.Night"
+  ],
+  "runtime": {
+    "participants": 11,
+    "carried_torches": 5,
+    "all_participants_arrived": true,
+    "procession_fps_1280x800": 39.4,
+    "night_scene_fps_1280x800": 59.3,
+    "peak_key_bearer_speed_cm_s": 105,
+    "validated": [
+      "pause/resume",
+      "walk around the stationary visitor",
+      "altar placement",
+      "gaze placement",
+      "reload without duplication",
+      "undo latest batch only",
+      "persist deletion",
+      "bounded counts",
+      "unsupported placement targets rejected",
+      "existing tour-stop preservation in night controls"
+    ]
+  },
+  "visual_limitations": [
+    "Supporting cast uses improved existing population meshes, below MetaHuman face quality.",
+    "Key-bearer uses the existing MetaHuman base, not a newly authored identity.",
+    "Nighttime route and dress are interpretive, not a fully attested ritual script.",
+    "Pomegranate is an original model with an AI-generated rind texture, not a scan."
+  ]
+}

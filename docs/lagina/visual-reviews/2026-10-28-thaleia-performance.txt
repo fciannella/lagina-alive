@@ -1,0 +1,9 @@
+Entrance visual review
+Frame samples: 771
+Mean frame ms: 19.47
+Median frame ms: 18.62
+P95 frame ms: 23.52
+Average fps: 51.4
+Camera cm: X=5680.000 Y=5620.000 Z=417.150
+Output viewport: 1600 x 1000
+Approximate dynamic render scale at capture: 75.0%

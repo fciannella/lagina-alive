@@ -1773,7 +1773,7 @@ wheels = [
 
 [package.optional-dependencies]
 daily = [
-    { name = "daily-python" },
+    { name = "daily-python", marker = "sys_platform != 'win32'" },
 ]
 deepgram = [
     { name = "deepgram-sdk" },
@@ -1822,7 +1822,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "pipecat-ai", extras = ["cartesia", "deepgram", "jev", "openai", "runner", "silero", "websocket"], specifier = "==1.12.0" },
+    { name = "pipecat-ai", extras = ["assemblyai", "cartesia", "deepgram", "jev", "openai", "openrouter", "runner", "silero", "websocket"], specifier = "==1.12.0" },
     { name = "pipecat-ai", extras = ["daily"], marker = "sys_platform != 'win32'", specifier = "==1.12.0" },
     { name = "python-dotenv", specifier = ">=1.1,<2" },
 ]

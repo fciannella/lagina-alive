@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "mode": "conjectural_restoration",
+  "height_m": 0.86,
+  "joint_m": 0.004,
+  "spans_m": {
+    "east": 17.78,
+    "north": 24.67,
+    "west": 17.78,
+    "south": 24.67
+  },
+  "panels": [
+    {
+      "asset": "SM_FriezeRestored_West_01",
+      "side": "west",
+      "width_m": 3.630769,
+      "height_m": 1.0,
+      "scene": "Opening divine duels",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_West_02",
+      "side": "west",
+      "width_m": 3.776,
+      "height_m": 1.0,
+      "scene": "Shield goddess and giants",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_West_03",
+      "side": "west",
+      "width_m": 3.266436,
+      "height_m": 1.0,
+      "scene": "Hekate with torch, Poseidon and giant",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_West_04",
+      "side": "west",
+      "width_m": 3.42029,
+      "height_m": 1.0,
+      "scene": "Restored combatant and anguiped group",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_West_05",
+      "side": "west",
+      "width_m": 3.933333,
+      "height_m": 1.0,
+      "scene": "Bow and spear duels",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_West_06",
+      "side": "west",
+      "width_m": 4.017021,
+      "height_m": 1.0,
+      "scene": "Closing Gigantomachy",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_East_01",
+      "side": "east",
+      "width_m": 4.124481,
+      "height_m": 1.0,
+      "scene": "Rhea, nurse and infant",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_East_02",
+      "side": "east",
+      "width_m": 4.024291,
+      "height_m": 1.0,
+      "scene": "Shield-bearing Kouretes",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_East_03",
+      "side": "east",
+      "width_m": 4.04065,
+      "height_m": 1.0,
+      "scene": "Hekate carrying the wrapped stone",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_East_04",
+      "side": "east",
+      "width_m": 4.141667,
+      "height_m": 1.0,
+      "scene": "Kronos and messenger",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_East_05",
+      "side": "east",
+      "width_m": 4.211864,
+      "height_m": 1.0,
+      "scene": "Divine witnesses",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_North_01",
+      "side": "north",
+      "width_m": 4.180602,
+      "height_m": 1.0,
+      "scene": "Seated shield figure and attendants",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_North_02",
+      "side": "north",
+      "width_m": 4.058442,
+      "height_m": 1.0,
+      "scene": "Soldiers and Amazons at peace",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_North_03",
+      "side": "north",
+      "width_m": 4.295533,
+      "height_m": 1.0,
+      "scene": "Scribe and civic witnesses",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_North_04",
+      "side": "north",
+      "width_m": 4.370629,
+      "height_m": 1.0,
+      "scene": "Soldier and Amazon handclasp",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_North_05",
+      "side": "north",
+      "width_m": 4.084967,
+      "height_m": 1.0,
+      "scene": "Hekate and witnesses",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_North_06",
+      "side": "north",
+      "width_m": 4.355401,
+      "height_m": 1.0,
+      "scene": "Libation group",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_North_07",
+      "side": "north",
+      "width_m": 4.464286,
+      "height_m": 1.0,
+      "scene": "Seated and standing assembly",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_South_01",
+      "side": "south",
+      "width_m": 2.841226,
+      "height_m": 1.0,
+      "scene": "Seated god and offering figure",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_South_02",
+      "side": "south",
+      "width_m": 2.905983,
+      "height_m": 1.0,
+      "scene": "Seated goddesses and attendants",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_South_03",
+      "side": "south",
+      "width_m": 2.922636,
+      "height_m": 1.0,
+      "scene": "Lyre figure and tripod",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_South_04",
+      "side": "south",
+      "width_m": 2.833333,
+      "height_m": 1.0,
+      "scene": "Seated god and helmeted goddess",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_South_05",
+      "side": "south",
+      "width_m": 3.180662,
+      "height_m": 1.0,
+      "scene": "Libation and witnesses",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_South_06",
+      "side": "south",
+      "width_m": 4.600601,
+      "height_m": 1.0,
+      "scene": "Vessel bearers and seated god",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_South_07",
+      "side": "south",
+      "width_m": 4.832808,
+      "height_m": 1.0,
+      "scene": "Goddesses and attendants",
+      "status": "conjectural_restoration"
+    },
+    {
+      "asset": "SM_FriezeRestored_South_08",
+      "side": "south",
+      "width_m": 5.022951,
+      "height_m": 1.0,
+      "scene": "Closing divine assembly",
+      "status": "conjectural_restoration"
+    }
+  ]
+}
